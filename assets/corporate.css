@@ -1,0 +1,121 @@
+/* Corporate layer (22 Dec 2026): smaller, lighter type, calmer weight, same theme and structure.
+   Loaded last on every page. */
+body{font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-weight:500!important;letter-spacing:-.02em}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{letter-spacing:0}
+/* section headings: one calm scale */
+.who h2,.lib h2,.work h2,.start h2,.env h2,.prods h2,.hd h2,.big-q,.locked h2,.res h2{font-size:clamp(26px,2.9vw,40px)!important;line-height:1.14!important;max-width:24ch}
+.blk h2,.step h2{font-size:clamp(18px,1.7vw,22px)!important}
+.hero h1{font-size:clamp(40px,7vw,96px)}
+[lang=ar] .hero h1{font-size:clamp(38px,6.4vw,84px)}
+.note-hd h1{font-size:clamp(30px,4.4vw,56px)!important;line-height:1.1!important}
+/* body copy */
+.who .lede,.ocard .lead,.lede,.lede2,.cprob p:last-child{font-size:clamp(15px,1.15vw,17px)!important;line-height:1.7!important}
+.lib .top2 p.mut,.hd p{font-size:clamp(14px,1.1vw,16px)!important}
+/* small labels */
+.kk,.kick{font-size:11px!important;letter-spacing:.16em!important;font-weight:500!important}
+[lang=ar] .kk,[lang=ar] .kick{font-size:13px!important;letter-spacing:0!important}
+/* numbers and cards */
+.meth .num{font-size:clamp(34px,3.4vw,50px)!important;font-weight:500!important}
+.meth h3{font-size:clamp(16px,1.4vw,19px)!important}
+.meth p{font-size:14.5px!important}
+.ocard h3{font-size:clamp(19px,1.8vw,24px)!important}
+.otab{font-size:clamp(15px,1.3vw,17px)}
+.stats b{font-weight:500!important}
+.big{font-weight:500!important}
+.btn,.ghost2{font-weight:500}
+.who .facts li,.chips li{font-size:13px!important}
+
+/* ---------- Work: minimal project cards that link straight to each project ---------- */
+.pjs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(26px,3.4vw,44px)}
+@media(max-width:1080px){.pjs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pjs{grid-template-columns:1fr;gap:12px}}
+.pj{display:grid;grid-template-rows:auto 1fr;min-width:0;border:1px solid rgba(17,18,20,.1);border-radius:16px;overflow:hidden;background:#fff;color:#111214;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.pj:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(17,18,20,.08);border-color:rgba(17,18,20,.2)}
+.pj:focus-visible{outline:2px solid #1A7AA3;outline-offset:3px}
+.pv{position:relative;aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;border-bottom:1px solid rgba(17,18,20,.08)}
+.pb{display:grid;gap:6px;align-content:start;padding:18px 18px 20px}
+.pt{font:500 10.5px/1.2 Unbounded,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5d6166}
+[lang=ar] .pt{font:500 12.5px/1.3 "Readex Pro",sans-serif;letter-spacing:0}
+.pn{font:500 17px/1.25 Unbounded,sans-serif;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal}
+
+[dir=rtl] .pn{text-align:right}
+.pd{font-size:14px;color:#5d6166;line-height:1.5}
+.pa{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;color:#1A7AA3}
+.pa svg{width:14px;height:14px;flex:none;transition:translate .2s}.pj:hover .pa svg{translate:3px 0}
+[dir=rtl] .pj:hover .pa svg{translate:-3px 0}[dir=rtl] .pa svg{transform:scaleX(-1)}
+.lg{white-space:nowrap;line-height:1}
+.cap{font:500 9.5px/1 "Readex Pro",sans-serif;letter-spacing:.26em}
+@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(/assets/fonts/BebasNeue-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Markazi Text';font-weight:600;font-display:swap;src:url(/assets/fonts/MarkaziText-arabic.woff2) format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'Markazi Text';font-weight:600;font-display:swap;src:url(/assets/fonts/MarkaziText-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Work cards: each project's real logo, in its own colours and fonts */
+.pj-space .pv{background:#0b0b0c;color:#f4efe6;gap:10px}
+.lg.sp{display:inline-flex;align-items:center;font:400 clamp(44px,4.4vw,58px)/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em}
+.lg.sp svg{width:.46em;height:.5em;margin:0 .03em .1em}
+.pj-space .cap{color:#8f8a82;letter-spacing:.34em;font-size:9px}
+.pj-space .pv::before,.pj-space .pv::after{content:"";position:absolute;width:2px;height:2px;border-radius:50%;background:#f4efe6;opacity:.5;box-shadow:40px 30px 0 #f4efe6,120px 70px 0 #ffb65c,210px 20px 0 #f4efe6,260px 110px 0 #f4efe6,30px 120px 0 #ffb65c,170px 140px 0 #f4efe6}
+.pj-space .pv::before{top:14px;left:12px}.pj-space .pv::after{top:40px;left:60%;opacity:.3}
+.pj-rafiq .pv{background:#F4F2ED;flex-direction:row;gap:12px}
+.rmk{width:46px;height:46px;border-radius:12px;display:block;box-shadow:0 6px 16px rgba(17,18,20,.16)}
+.lg.rf{font:700 clamp(24px,2.4vw,30px)/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#111214}.lg.rf i{color:#E2A811;font-style:normal}
+
+.lg.os{font:600 clamp(36px,3.6vw,46px)/1.15 "Markazi Text",serif;color:#121212;direction:rtl}
+.os-en{font:500 10px/1 "Readex Pro",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#7d5f33}
+.pj-trasana .pv{background:#efebe9;color:#a23923}
+.tsl{width:clamp(96px,9vw,120px);height:auto}
+@media (prefers-reduced-motion:reduce){.pj,.pa svg{transition:none}}
+
+/* Home rhythm: sections take the height of their content (no empty full screens),
+   and the scroll motion is a quiet fade-up instead of a 3D tilt. */
+.band{min-height:0!important;padding-block:clamp(72px,9vw,120px)!important}
+.start{min-height:0!important}
+.js:not(.rm) .band{transform:translateY(calc((1 - var(--e,1))*22px))!important;opacity:calc(1 - (1 - var(--e,1))*.6)!important}
+.cur{border-width:1px!important;font-weight:500!important}.cur b{font-weight:500!important}
+.big{font-size:clamp(48px,5.6vw,80px)!important}
+@media(max-width:560px){
+  .pj{grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto}
+  .pv{aspect-ratio:auto;min-height:100%;border-bottom:0;border-inline-end:1px solid rgba(17,18,20,.08);gap:6px;padding:12px 6px}
+  .lg.sp{font-size:32px}.lg.rf{font-size:15px}.lg.os{font-size:26px}.os-en{font-size:7px;letter-spacing:.14em;text-align:center}.tsl{width:72px}.rmk{width:34px;height:34px;border-radius:9px}
+  .pj-rafiq .pv{flex-direction:column;gap:6px}
+  .cap{font-size:7.5px;letter-spacing:.2em}
+  .pb{padding:14px 14px 16px;gap:4px}.pd{font-size:13.5px}
+}
+
+/* Footer: always solid ink, so the white logo and text are readable on every page and tone. */
+.foot,.tone .foot,footer.foot{background:#111214!important;color:#F4F2ED!important;border-top:0!important;position:relative;z-index:2}
+.foot a{color:inherit}
+.foot .mut{color:rgba(244,242,237,.62)!important}
+
+/* ---------- Footer (one design for every page, EN and AR) ---------- */
+footer.foot.ft{display:block;max-width:none;margin:0;padding:0;font:400 15px/1.55 "Readex Pro",system-ui,sans-serif}
+.ft-in{max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) max(6vw,20px) calc(28px + env(safe-area-inset-bottom))}
+.ft-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid rgba(244,242,237,.14)}
+.ft-logo{display:inline-block;line-height:0}.ft-logo img{width:96px;height:auto}
+.ft-name{margin:22px 0 4px;font:500 clamp(24px,2.6vw,34px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em}
+[lang=ar] .ft-name{font-family:Alexandria,sans-serif;font-weight:700;letter-spacing:0}
+.ft-name i{font-style:normal;color:#E2A811}
+.ft-slg{text-align:start!important;margin:0;color:rgba(244,242,237,.62);font-size:15px}
+.ft-col{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ft-h{margin:0 0 6px;font:600 11px/1 "Readex Pro",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,242,237,.5)}
+[lang=ar] .ft-h{letter-spacing:0;font-size:13px}
+.ft a{text-decoration:none;color:#F4F2ED;transition:color .2s}
+.ft-col a:not(.ft-cta){position:relative}
+.ft-col a:not(.ft-cta)::after{content:"";position:absolute;inset:auto 0 -3px;height:1px;background:#E2A811;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+[dir=rtl] .ft-col a:not(.ft-cta)::after{transform-origin:right}
+.ft-col a:hover::after,.ft-col a:focus-visible::after{transform:scaleX(1)}
+.ft-cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;margin-top:4px;border-radius:999px;background:#E2A811;color:#111214!important;font-weight:600;transition:transform .2s}
+.ft-cta:hover{transform:translateY(-2px)}
+.ft-soc{display:flex;flex-wrap:wrap;gap:6px 16px}.ft-soc:empty{display:none}
+.ft-note{color:rgba(244,242,237,.55);font-size:13px;max-width:30ch}
+.ft-bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-top:24px;font-size:13px;color:rgba(244,242,237,.55)}
+.ft-priv{flex:1 1 260px}
+.ft-up{color:#F4F2ED!important;font-weight:500;white-space:nowrap}
+.cur,.sn{transition:opacity .3s,color .7s,border-color .7s}
+html.ft-on .cur,html.ft-on .sn{opacity:0!important;pointer-events:none}
+.ft-in{padding-bottom:calc(86px + env(safe-area-inset-bottom))!important}
+.ft a:focus-visible{outline:2px solid #E2A811;outline-offset:3px;border-radius:4px}
+@media(max-width:900px){.ft-top{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media(max-width:560px){.ft-top{gap:34px 20px}.ft-bot{flex-direction:column;align-items:flex-start}.ft-priv{flex:none}}
+@media(max-width:360px){.ft-top{grid-template-columns:1fr}}
+[dir=rtl] .ft-slg,[dir=rtl] .ft-brand{text-align:right!important}

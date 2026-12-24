@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><script>try{const k='space_stars_proto_v1_l',q=new URLSearchParams(location.search).get('lang');if(q==='ar'||q==='en')localStorage.setItem(k,q);else if(!localStorage.getItem(k))localStorage.setItem(k,'en')}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SPACE">
+<title>SPACE Stars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: youthful, warm, quietly luxurious: a barbershop that feels like your hangout
+   SETUP: paste the SPACE Stars link (from Google Apps Script) into STARS_URL near the top of the script below
+   IDEA: a mission pass for regulars: every visit is a launch, stars are the fuel
+   PICTURE: a 3D membership card floating inside orbit rings over a slow starfield
+   COLOUR and TYPE: the brand's black, warm sand-white and SPACE orange; Bebas Neue (matches the menu) + Inter, Cairo for Arabic
+   LAYOUT: one-page site (hero, how, rewards rail, boosts, ranks, menu, visit) + member and staff app views */
+:root{--bg:#0b0b0c;--bg2:#121211;--card:#191817;--line:#2c2a27;--ink:#f4efe6;--mute:#a8a196;--or:#f28c1b;--or2:#ffb65c;--sand:#dcc9a6;--ok:#86d6a6;--bad:#ff8a7a;--r:20px;color-scheme:dark;
+--disp:'Bebas Neue',Impact,sans-serif;--body:Inter,system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+[dir=rtl]{--disp:Cairo,sans-serif;--body:Cairo,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:2}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:400;letter-spacing:.01em;line-height:1.02;margin:0;text-wrap:balance}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-weight:800;line-height:1.25;letter-spacing:0}
+h1{font-size:clamp(46px,7.4vw,96px)}
+h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:12px}
+h3{font-size:26px}
+[dir=rtl] h1{font-size:clamp(38px,6vw,76px)}[dir=rtl] h2{font-size:clamp(28px,3.8vw,44px)}[dir=rtl] h3{font-size:21px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--mute);max-width:56ch}
+.mute{color:var(--mute)}.or{color:var(--or)}
+.small{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:#1d1b19;cursor:pointer;text-decoration:none;font-weight:600;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(180deg,var(--or2),var(--or));color:#1a0e02;border:0;box-shadow:0 10px 30px -10px rgba(242,140,27,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:44px;padding:0 16px;font-size:14px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,11,12,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.logo{direction:ltr;display:flex;align-items:center;gap:2px;font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;text-decoration:none;line-height:1}
+.logo svg{width:20px;height:22px;margin:0 1px 3px}
+.logo small{font:600 9px/1 Inter,sans-serif;letter-spacing:.3em;color:var(--mute);margin-inline-start:8px;align-self:center}
+.links{display:flex;gap:22px;margin-inline-start:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}.links a:hover{color:var(--ink)}
+.lang{min-width:48px}
+@media(max-width:760px){.links{display:none}.nav .row{margin-inline-start:auto}.logo small{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100vh - 70px);padding-top:24px}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero .lead{margin:22px 0 28px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .stage{order:-1;height:360px}}
+.stage{position:relative;height:520px;overflow:clip;overflow-clip-margin:40px;perspective:1200px;display:grid;place-items:center}
+.glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(242,140,27,.35),rgba(196,74,140,.12) 45%,transparent 70%);filter:blur(20px)}
+.orbits{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(68deg) rotateZ(-18deg);pointer-events:none}
+.ring{position:absolute;left:50%;top:50%;border:1px solid rgba(242,140,27,.35);border-radius:50%;transform:translate(-50%,-50%);animation:spin 26s linear infinite}
+.ring:nth-child(2){width:120%;max-width:600px;aspect-ratio:1;border-color:rgba(220,201,166,.18);animation-duration:40s;animation-direction:reverse}
+.ring:nth-child(1){width:88%;max-width:440px;aspect-ratio:1}
+.ring i{position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--or2);box-shadow:0 0 18px 4px rgba(255,182,92,.7)}
+.ring:nth-child(2) i{background:var(--sand);width:8px;height:8px;top:-4px;box-shadow:0 0 12px 2px rgba(220,201,166,.6)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+/* 3D card */
+.card3d{--rx:0deg;--ry:0deg;--fy:0deg;position:relative;width:min(380px,86vw);aspect-ratio:1.586;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--fy)));transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:pointer;animation:float 6s ease-in-out infinite}
+.card3d.flipped{--fy:180deg}
+.card3d.live{transition:transform .12s linear}
+@keyframes float{50%{translate:0 -10px}}
+.face{position:absolute;inset:0;border-radius:22px;padding:22px 24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;
+background:radial-gradient(120% 90% at 100% 0%,rgba(242,140,27,.42),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(176,70,130,.28),transparent 60%),linear-gradient(145deg,#26221e,#0f0e0d 60%);
+border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+.face::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);transform:translateX(calc(var(--ry) * 4));pointer-events:none}
+.face .top{display:flex;justify-content:space-between;align-items:flex-start}
+.face .bal{margin-top:auto;font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:.9;display:flex;align-items:baseline;gap:8px}
+.face .bal span{font-size:20px;color:var(--or2)}
+.face .who{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:13px;color:var(--mute);margin-top:6px}
+.face .who b{display:block;color:var(--ink);font-size:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(242,140,27,.16);color:var(--or2);font-size:12px;font-weight:600;white-space:nowrap}
+.back{transform:rotateY(180deg);align-items:center;justify-content:center;gap:10px;text-align:center}
+.qr{background:var(--ink);padding:8px;border-radius:10px;width:116px;height:116px;display:grid;place-items:center}
+.qr img,.qr canvas{width:100px!important;height:100px!important}
+.code{font:700 20px/1 Inter,sans-serif;letter-spacing:.12em}
+.tip{font-size:12px;color:var(--mute)}
+/* sections */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:26px;border-radius:var(--r);background:linear-gradient(180deg,#1b1a18,#121110);border:1px solid var(--line);position:relative;overflow:hidden}
+.step .n{font-family:'Bebas Neue',sans-serif;font-size:84px;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(242,140,27,.55);position:absolute;inset-inline-end:16px;top:14px}
+.step h3{margin:44px 0 8px}
+.rail-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 4px 24px;perspective:900px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rw{flex:0 0 clamp(220px,26vw,260px);scroll-snap-align:start;padding:22px;border-radius:var(--r);background:linear-gradient(160deg,#211e1a,#121110);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .35s;min-height:230px;display:flex;flex-direction:column}
+.rw:hover{transform:rotateY(-8deg) rotateX(4deg) translateZ(10px)}
+.rw .cost{font-family:'Bebas Neue',sans-serif;font-size:54px;line-height:1;color:var(--or2)}
+.rw .cost small{font-size:20px;color:var(--mute);margin-inline-start:4px}
+.rw h3{margin-top:auto}
+.rw.big{background:linear-gradient(160deg,#3a2510,#141110)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{padding:22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.tile .big{font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;color:var(--or2)}
+.ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;margin-top:28px}
+@media(max-width:800px){.ranks{grid-template-columns:minmax(0,1fr)}}
+.rank{padding:24px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,#1a1917,#0f0f0e)}
+.rank:nth-child(2){padding-top:48px;border-color:rgba(242,140,27,.3)}
+.rank:nth-child(3){padding-top:72px;border-color:rgba(242,140,27,.6);background:linear-gradient(180deg,#2a1c0e,#100e0c)}
+.rank ul{margin:12px 0 0;padding-inline-start:18px;color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--mute);font-weight:600}
+.tab[aria-selected=true]{background:var(--ink);color:#111;border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+@media(max-width:700px){.menu{grid-template-columns:minmax(0,1fr)}}
+.mi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--line);animation:up .45s both}
+.mi b{font-weight:600}.mi .pr{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--or2);white-space:nowrap;text-align:end}
+.mi .sub{font-size:13px;color:var(--mute)}.mi .earn{font-size:13px;color:var(--sand);white-space:nowrap;text-align:end}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.visit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:stretch}
+@media(max-width:800px){.visit{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:clamp(22px,3vw,36px);border-radius:24px;background:linear-gradient(150deg,#2a1a0b,#141210 60%);border:1px solid rgba(242,140,27,.25)}
+.kv{display:grid;gap:14px;margin-top:18px}
+.kv div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+/* views */
+.view{display:none}.view.on{display:block;animation:viewIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(18px) scale(.985)}}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.dash{grid-template-columns:minmax(0,1fr)}}
+.box{padding:22px;border-radius:var(--r);background:rgba(25,24,23,.9);border:1px solid var(--line);margin-bottom:18px}
+.box h3{margin-bottom:10px}
+.next{display:flex;gap:18px;align-items:center}
+.ringp{width:96px;height:96px;flex:none}
+.ringp circle{fill:none;stroke-width:9}
+.ringp .bg{stroke:#2a2724}.ringp .fg{stroke:var(--or);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.boost{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(134,214,166,.08);color:var(--ok);font-size:14px;margin-top:12px}
+.boost.off{background:rgba(255,255,255,.04);color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;box-shadow:0 0 0 4px rgba(134,214,166,.15)}
+.rlist{display:grid;gap:10px}
+.ritem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:#141312;border:1px solid var(--line)}
+.ritem .c{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--or2);min-width:56px}
+.ritem.lock{opacity:.55}
+.ticket{position:relative;padding:20px;border-radius:18px;background:linear-gradient(135deg,var(--or2),var(--or));color:#1a0e02;margin-bottom:12px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.ticket .code{font-size:34px;letter-spacing:.18em;margin:6px 0}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+.ticket::before{left:-10px}.ticket::after{right:-10px}
+@keyframes pop{from{transform:scale(.8) rotate(-3deg);opacity:0}}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist .d{color:var(--mute);font-size:12px}
+.pos{color:var(--ok);font-weight:700;white-space:nowrap}.neg{color:var(--bad);font-weight:700;white-space:nowrap}
+.copy{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.copy .code{padding:10px 14px;border:1px dashed rgba(242,140,27,.6);border-radius:12px}
+/* forms / sheet */
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+input,select{width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#121110;font-size:16px}
+input:focus,select:focus{border-color:var(--or);outline:none;box-shadow:0 0 0 3px rgba(242,140,27,.2)}
+input.otp{font:700 28px/1 Inter,sans-serif;letter-spacing:.6em;text-align:center;direction:ltr}
+input[type=tel]{direction:ltr;text-align:start}
+[dir=rtl] input[type=tel]{text-align:end}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .in{width:min(440px,100%);padding:28px;border-radius:26px;background:linear-gradient(160deg,#211d19,#121110);border:1px solid var(--line);transform:translateY(30px) rotateX(10deg);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 100px -20px #000}
+.sheet.on .in{transform:none}
+.sheet .x{float:inline-end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px}
+.stp{display:none}.stp.on{display:block;animation:up .4s}
+.demo{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(242,140,27,.1);font-size:13px;color:var(--sand)}
+.toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,120px);padding:14px 20px;border-radius:16px;background:var(--ink);color:#111;font-weight:600;transition:transform .4s cubic-bezier(.2,1.2,.4,1),opacity .3s;max-width:calc(100vw - 32px);box-shadow:0 20px 50px -10px #000;opacity:0}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.spark{position:fixed;z-index:70;pointer-events:none;color:var(--or2);font-size:18px;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(160deg);opacity:0}}
+.aw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 28px;align-items:start}
+@media(max-width:860px){.aw{grid-template-columns:minmax(0,1fr)}.awl{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}}
+.svc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.svc button{min-height:44px;padding:0 12px;transition:background .15s;border-radius:12px;border:1px solid var(--line);background:#141312;cursor:pointer;font-size:14px}
+.svc button:active{background:var(--or);color:#111}
+.calc{margin-top:14px;padding:14px;border-radius:14px;background:#141312;font-size:14px}
+.calc div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.calc .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700;color:var(--or2);font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats .tile .big{font-size:36px}
+.mem{padding:12px 14px;border-radius:14px;background:rgba(242,140,27,.08);margin-top:10px;font-size:14px}
+.banner{font-size:13px;color:var(--sand);text-align:center;padding:8px 16px;background:rgba(242,140,27,.08);border-bottom:1px solid rgba(242,140,27,.15)}
+.prism-wrap{position:relative;width:min(360px,82vw);aspect-ratio:1;display:grid;place-items:center;perspective:1000px;cursor:grab;touch-action:pan-y;z-index:2}
+.prism-wrap:active{cursor:grabbing}
+.prism{position:relative;width:64%;aspect-ratio:1.1/1;transform-style:preserve-3d;will-change:transform}
+.prism i{position:absolute;inset:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,#4a3f33,#15120f)}
+.prism i.f,.prism i.b{background:linear-gradient(165deg,#fffaf2,#cdbfa9)}
+.prism i.f::after,.prism i.b::after{content:"";position:absolute;inset:0;clip-path:polygon(50% 36%,77% 100%,23% 100%);background:linear-gradient(180deg,#ffc477,#f28c1b)}
+.hint{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap}
+.neon{position:absolute;inset:8% 4%;border-radius:50%;border:2px solid rgba(255,255,255,.08);box-shadow:0 0 40px rgba(242,140,27,.15) inset}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:800px){.vals{grid-template-columns:minmax(0,1fr)}}
+.team{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:800px){.team{grid-template-columns:minmax(0,1fr)}}
+.photo{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -40px #000;transform:perspective(1000px) rotateY(-6deg);transition:transform .6s}
+.photo:hover{transform:none}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+[dir=rtl] .photo{transform:perspective(1000px) rotateY(6deg)}
+.styles{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.styles li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.styles b{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--or2);width:28px;flex:none}
+[dir=rtl] .styles b{font-family:Cairo,sans-serif;font-size:20px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;perspective:1200px}
+.gal figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:transform .5s;transform-style:preserve-3d}
+.gal figure:hover{transform:translateZ(30px) rotateX(4deg)}
+.gal img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+@media(max-width:600px){.gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gal figure{border-radius:12px}}
+.stars-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.stars-grid{grid-template-columns:minmax(0,1fr)}.stars-grid .stage{height:320px}}
+.hours{display:grid;gap:10px;margin-top:16px}
+.hours div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.dotlive{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ok);margin-top:12px}
+.dotlive i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(134,214,166,.15)}
+/* sections as 3D panels */
+.sec3d{position:relative;max-width:1240px;margin:34px auto;padding:clamp(28px,4vw,56px);border-radius:30px;background:linear-gradient(165deg,#1a1816,#0f0e0d 70%);border:1px solid rgba(255,255,255,.07);box-shadow:0 50px 90px -50px #000,0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06)}
+@media(max-width:1300px){.sec3d{margin-inline:max(3vw,10px)}}
+.sec3d.rv{opacity:0;transform:perspective(1400px) rotateX(9deg) translateY(50px) scale(.97);transform-origin:50% 0;transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.sec3d.rv.in{opacity:1;transform:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;font-weight:600;color:var(--or2)}
+.eyebrow b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--or);color:#1a0e02;font-family:'Bebas Neue',sans-serif;font-size:18px;font-weight:400}
+[dir=rtl] .eyebrow b{font-family:Cairo,sans-serif;font-size:14px;font-weight:800}
+.inside{font-size:14px;color:var(--mute);border-inline-start:3px solid var(--or);padding-inline-start:12px;margin:-4px 0 22px;max-width:60ch}
+.toc{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 8px}
+.toc .row{gap:10px}.toc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;background:rgba(25,24,23,.7);transition:transform .2s,border-color .2s}
+.toc a:hover{transform:translateY(-2px);border-color:var(--or)}.toc a i{font-style:normal;color:var(--or2);font-size:12px}
+.toc p{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.ph-img{position:relative;display:grid;place-items:center;text-align:center;border:2px dashed rgba(242,140,27,.55);border-radius:20px;background:repeating-linear-gradient(135deg,rgba(242,140,27,.05) 0 14px,transparent 14px 28px);color:var(--sand);padding:18px;min-height:220px}
+.ph-img b{display:block;font-size:15px;margin-top:8px}.ph-img span{font-size:12px;color:var(--mute)}
+.ph-img svg{opacity:.7}
+.ph-img.tall{aspect-ratio:4/5;min-height:0}.ph-img.vid{aspect-ratio:16/9;min-height:0;border-radius:14px;padding:10px}
+.team .ph-img.tall{aspect-ratio:auto;min-height:360px}
+.gal3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+@media(max-width:700px){.gal3{grid-template-columns:minmax(0,1fr)}}
+.acad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.acad{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.acad{grid-template-columns:minmax(0,1fr)}}
+.course{border-radius:20px;background:#141312;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s}
+.course:hover{transform:translateY(-4px) rotateX(3deg)}
+.course .ph-img{border-radius:0;border-width:0 0 2px;min-height:0}
+.course .cb{padding:16px 18px 18px}.course h3{font-size:22px;margin:6px 0}[dir=rtl] .course h3{font-size:18px}
+.lvl{display:inline-flex;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(242,140,27,.15);color:var(--or2)}
+.lvl.b{background:rgba(134,214,166,.12);color:var(--ok)}.lvl.c{background:rgba(220,201,166,.12);color:var(--sand)}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 24px}
+@media(max-width:800px){.aud{grid-template-columns:minmax(0,1fr)}}
+.aud div{padding:18px;border-radius:18px;background:rgba(242,140,27,.07);border:1px solid rgba(242,140,27,.2)}.aud b{display:block;font-size:17px;margin-bottom:4px}.aud span{font-size:14px;color:var(--mute)}
+.wsh{margin-top:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px;border-radius:20px;background:linear-gradient(135deg,#3a2510,#171310)}
+.wsh h3{margin:0 0 4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.sec3d.rv{opacity:1;transform:none}}
+</style>
+<style id="tourcss">
+.tour-btn{display:inline-flex;align-items:center;gap:6px}
+#tourBtn .tb-s{display:none}@media (max-width:640px){#tourBtn .tb-l{display:none}#tourBtn .tb-s{display:inline}}
+#tour{position:fixed;inset:0;z-index:9000;pointer-events:none}
+#tour.on{pointer-events:auto}
+#tour .hole{position:fixed;border-radius:18px;box-shadow:0 0 0 200vmax rgba(5,5,6,.78);outline:2px solid var(--or);outline-offset:4px;transition:all .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#tour .hole.none{left:50%!important;top:50%!important;width:0!important;height:0!important;outline:0}
+#tour .tip{position:fixed;width:min(380px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.55);transition:top .45s cubic-bezier(.2,.8,.2,1),left .45s cubic-bezier(.2,.8,.2,1),opacity .25s;font:15px/1.5 var(--body)}
+#tour .tip .k{font:12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--or2);display:flex;justify-content:space-between;gap:10px}
+#tour .tip h3{font:400 30px/1 var(--disp);letter-spacing:.02em;margin:10px 0 8px}
+[dir=rtl] #tour .tip h3{font:700 22px/1.3 var(--disp)}
+#tour .tip p{margin:0;color:var(--mute)}
+#tour .tip p b{color:var(--ink);font-weight:600}
+#tour .bar{height:3px;background:var(--line);border-radius:3px;margin:14px 0 12px;overflow:hidden}
+#tour .bar i{display:block;height:100%;background:var(--or);transition:width .4s}
+#tour .ctl{display:flex;gap:8px;justify-content:space-between;align-items:center}
+#tour .ctl .row{display:flex;gap:8px}
+#tour .skip{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+#tour .end{display:grid;gap:8px;margin-top:4px}
+@media (max-width:640px){#tour .tip{left:16px!important;right:16px;width:auto;top:auto!important;bottom:16px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="banner" data-t="proto">Preview for SPACE Barbershop · the stars demo keeps data on this device only</div>
+<nav class="nav"><div class="in">
+  <a class="logo" href="#" aria-label="SPACE home">SP<svg viewBox="0 0 20 22" aria-hidden="true"><path d="M10 0 20 22H0Z" fill="#f4efe6"/><path d="M10 7 15 22H5Z" fill="#f28c1b"/></svg>CE<small>BARBERSHOP</small></a>
+  <div class="links"><a href="#stars" data-t="nStars">SPACE Stars</a><a href="#about" data-t="nAbout">About</a><a href="#menu" data-t="nMenu">Services</a><a href="#team" data-t="nTeam">Team</a><a href="#visit" data-t="nVisit">Visit</a></div>
+  <div class="row"><button class="btn sm ghost lang" id="langBtn" aria-label="Switch language">ع</button><button class="btn sm pri" id="meBtn" data-t="myStars">My Stars</button></div>
+</div></nav>
+
+<!-- PUBLIC SITE -->
+<main id="site" class="view on">
+  <section class="band hero">
+    <div>
+      <h1><span data-t="h1a">More than a haircut.</span><br><em data-t="h1b">It's your space.</em></h1>
+      <p class="lead" data-t="heroP">A barbershop in Amman, started by young barbers. Good cuts, clean beards and skin care.</p>
+      <div class="row"><a class="btn pri" href="https://www.fresha.com" target="_blank" rel="noopener" data-t="book">Book on Fresha</a><a class="btn" href="https://wa.me/962799766780" target="_blank" rel="noopener" data-t="wa">WhatsApp us</a></div>
+      <p class="small" style="margin-top:16px"><span data-t="heroNote">New: get free services with SPACE Stars.</span> <a href="#stars" data-t="heroMore">See how</a></p>
+    </div>
+    <div class="stage" id="heroStage">
+      <div class="glow"></div>
+      <div class="orbits"><div class="ring"><i></i></div><div class="ring"><i></i></div></div>
+      <div class="prism-wrap" id="prismWrap" aria-label="3D SPACE logo, drag to spin" role="img"><div class="prism" id="prism"></div><span class="hint" data-t="drag">Drag to spin</span></div>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="On this site"><p data-t="tocP">What's on this site</p><div class="row">
+    <a href="#about"><i>1</i><span data-t="nAbout">About</span></a><a href="#menu"><i>2</i><span data-t="nMenu">Services</span></a><a href="#team"><i>3</i><span data-t="nTeam">Team</span></a><a href="#stars"><i>4</i><span data-t="nStars">SPACE Stars</span></a><a href="#visit"><i>5</i><span data-t="nVisit">Visit</span></a></div></nav>
+
+  <section class="sec3d rv" id="about">
+    <div class="eyebrow"><b>1</b><span data-t="nAbout">About</span></div>
+    <h2 data-t="abT">Who we are</h2>
+    <p class="inside" data-t="abIn">What we do best.</p>
+    <p class="lead" data-t="abP">Young barbers who wanted a relaxed place to hang out, with a clean, high-end finish.</p>
+    <div class="vals">
+      <div class="step"><span class="n">01</span><h3 data-t="v1t">Haircuts</h3><p class="mute" data-t="v1p">Fades, tapers and long hair.</p></div>
+      <div class="step"><span class="n">02</span><h3 data-t="v2t">Beards</h3><p class="mute" data-t="v2p">Trim, shape and line-up.</p></div>
+      <div class="step"><span class="n">03</span><h3 data-t="v3t">Skin and scalp</h3><p class="mute" data-t="v3p">Facials and hair treatments.</p></div>
+    </div>
+  </section>
+
+  <section class="sec3d rv" id="menu">
+    <div class="eyebrow"><b>2</b><span data-t="nMenu">Services</span></div>
+    <h2 data-t="mT">Services and prices</h2>
+    <p class="inside" data-t="mIn">Tap a group to see prices.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="menu" id="menuList"></div>
+  </section>
+
+  <section class="sec3d rv" id="team">
+    <div class="eyebrow"><b>3</b><span data-t="nTeam">Team</span></div>
+    <div class="team" style="grid-template-columns:minmax(0,1fr)">
+      <div><h2 data-t="tmT">Five barbers. Five styles.</h2>
+        <p class="inside" data-t="tmIn">Tell us the look you want. We match you with the right barber.</p>
+        <ul class="styles">
+          <li><b>1</b><span data-t="st1">Skin fades and tapers</span></li>
+          <li><b>2</b><span data-t="st2">Beard sculpting and line-ups</span></li>
+          <li><b>3</b><span data-t="st3">Long hair and scissor cuts</span></li>
+          <li><b>4</b><span data-t="st4">Texture and styling</span></li>
+          <li><b>5</b><span data-t="st5">Facials and scalp care</span></li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="sec3d rv" id="stars">
+    <div class="eyebrow"><b>4</b><span data-t="nStars">SPACE Stars</span></div>
+    <div class="stars-grid">
+      <div><h2 data-t="sxT">SPACE Stars: free services for regulars</h2>
+        <p class="inside" data-t="sxIn">Free to join. 1 JOD = 1 star. Stars turn into free services.</p>
+        <div class="steps" style="grid-template-columns:minmax(0,1fr);gap:12px;margin-top:8px">
+          <div class="step" style="padding:18px"><h3 style="margin:0 0 4px" data-t="s1t">Join at the counter</h3><p class="mute" style="margin:0" data-t="s1p">Your barber signs you up. You get 10 stars.</p></div>
+          <div class="step" style="padding:18px"><h3 style="margin:0 0 4px" data-t="s2t">Earn on every visit</h3><p class="mute" style="margin:0" data-t="s2p">1 star for every 1 JOD. Double stars Sun–Wed before 3 pm.</p></div>
+          <div class="step" style="padding:18px"><h3 style="margin:0 0 4px" data-t="s3t">Use them at the chair</h3><p class="mute" style="margin:0" data-t="s3p">Tell your barber before your service.</p></div>
+        </div>
+        <div class="row" style="margin-top:20px"><button class="btn pri" data-join data-t="myStars2">Check my stars</button></div></div>
+      <div class="stage" style="height:400px">
+        <div class="glow"></div>
+        <div class="orbits"><div class="ring"><i></i></div><div class="ring"><i></i></div></div>
+        <div class="card3d tilt" id="heroCard" role="img" aria-label="SPACE Stars membership card">
+          <div class="face"><div class="top"><span class="logo" style="font-size:26px">SP<svg viewBox="0 0 20 22"><path d="M10 0 20 22H0Z" fill="#f4efe6"/><path d="M10 7 15 22H5Z" fill="#f28c1b"/></svg>CE</span><span class="chip">★ <span data-t="stars">Stars</span></span></div>
+            <div class="bal" id="heroBal">0<span>★</span></div>
+            <div class="who"><div><span data-t="member">Member</span><b data-t="yourName">Your name here</b></div><span data-t="tapFlip">Tap to flip</span></div></div>
+          <div class="face back"><div class="qr"><svg viewBox="0 0 10 10" width="100" height="100"><path fill="#0b0b0c" d="M0 0h3v3H0zM7 0h3v3H7zM0 7h3v3H0zM4 1h1v2H4zM5 4h2v1H5zM4 6h1v1H4zM8 5h1v2H8zM6 8h2v1H6zM1 4h2v1H1z"/></svg></div><div class="code">SPC-XXXX</div><div class="tip" data-t="showChair">Show this at the chair</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="rail-head" id="rewards" style="margin-top:40px"><div><h3 data-t="rwT">What your stars get you</h3></div>
+    <div class="row"><button class="btn sm" id="rPrev" aria-label="Previous">‹</button><button class="btn sm" id="rNext" aria-label="Next">›</button></div></div>
+    <div class="rail" id="rail" tabindex="0"></div>
+    <div class="tiles">
+      <div class="tile"><div class="big">×2</div><h3 data-t="b1t">Off-peak boost</h3><p class="mute" data-t="b1p">Sunday to Wednesday, before 3 pm.</p></div>
+      <div class="tile"><div class="big">+3</div><h3 data-t="b2t">Fresh streak</h3><p class="mute" data-t="b2p">Come back within 21 days.</p></div>
+      <div class="tile"><div class="big">+25</div><h3 data-t="b3t">Bring a friend</h3><p class="mute" data-t="b3p">You get 25, they get 15 after their first paid visit.</p></div>
+      <div class="tile"><div class="big">+20</div><h3 data-t="b4t">Birthday month</h3><p class="mute" data-t="b4p">A gift from the team, once a year.</p></div>
+    </div>
+  </section>
+
+  <section class="sec3d rv" id="visit">
+    <div class="eyebrow"><b>5</b><span data-t="nVisit">Visit</span></div>
+    <div class="visit">
+      <div class="panel"><h2 data-t="vT">Visit us</h2><p class="inside" data-t="vIn">Book, call or find us.</p>
+        <div class="kv">
+          <div><span class="mute" data-t="vPhone">Phone and WhatsApp</span><a href="tel:+962799766780" dir="ltr">079 976 6780</a></div>
+          <div><span class="mute" data-t="vBook">Booking</span><a href="https://www.fresha.com" target="_blank" rel="noopener">Fresha.com</a></div>
+          <div><span class="mute">Instagram</span><a href="https://www.instagram.com/space_amman" target="_blank" rel="noopener" dir="ltr">@space_amman</a></div>
+          <div><span class="mute" data-t="vWhere">Location</span><a href="https://www.google.com/maps/search/?api=1&query=SPACE+Barbershop+Amman" target="_blank" rel="noopener" data-t="vMap">Amman · open in Maps</a></div>
+        </div></div>
+      <div class="panel" style="background:linear-gradient(150deg,#1b1a18,#0f0e0d)"><h3 data-t="hT">Opening hours</h3>
+        <div class="hours">
+          <div><span data-t="h1">Saturday to Thursday</span><b dir="ltr" id="hrsA">11:00 – 23:00</b></div>
+          <div><span data-t="h2">Friday</span><b dir="ltr" id="hrsB">14:00 – 23:00</b></div>
+        </div>
+        <span class="dotlive" id="openNow"><i></i><span></span></span>
+        <p class="small" style="margin-top:12px" data-t="hNote">Sample hours for this preview.</p>
+        <p class="small" style="margin-top:18px"><a href="#staff" data-t="staffLink">Staff login (demo)</a></p></div>
+    </div>
+  </section>
+  <footer class="band"><div class="row" style="justify-content:space-between"><span>© SPACE Barbershop, Amman</span><span data-t="foot">More than a haircut. It's your space.</span></div></footer>
+</main>
+
+<!-- MEMBER APP -->
+<section id="app" class="view"><div class="band">
+  <div class="row" style="justify-content:space-between;margin-bottom:24px"><div><p class="mute" style="margin:0" data-t="welcome">Welcome back</p><h2 id="mName" style="margin:0">—</h2></div><div class="row"><a class="btn sm ghost" href="#" data-t="site">Website</a><button class="btn sm" id="logout" data-t="logout">Log out</button></div></div>
+  <div class="dash">
+    <div>
+      <div class="stage" style="height:300px"><div class="glow"></div><div class="card3d tilt" id="mCard">
+        <div class="face"><div class="top"><span class="logo" style="font-size:26px">SP<svg viewBox="0 0 20 22"><path d="M10 0 20 22H0Z" fill="#f4efe6"/><path d="M10 7 15 22H5Z" fill="#f28c1b"/></svg>CE</span><span class="chip" id="mRank">—</span></div>
+          <div class="bal"><span id="mBal" style="font-size:inherit;color:inherit">0</span><span>★</span></div>
+          <div class="who"><div><span data-t="member">Member</span><b id="mCardName">—</b></div><span id="mCode1" dir="ltr">—</span></div></div>
+        <div class="face back"><div class="qr" id="qr"></div><div class="code" id="mCode2" dir="ltr">—</div><div class="tip" data-t="showChair">Show this at the chair</div></div>
+      </div></div>
+      <p class="small" style="text-align:center" data-t="tapFlip2">Tap the card to show your member code</p>
+      <div class="box"><div class="next"><svg class="ringp" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="ringFg" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg>
+        <div><h3 id="nextT">—</h3><p class="mute" id="nextP" style="margin:0">—</p></div></div>
+        <div class="boost" id="boost"><span class="dot"></span><span id="boostT">—</span></div>
+        <div class="boost off" id="streak"><span class="dot"></span><span id="streakT">—</span></div>
+      </div>
+      <div class="box"><h3 data-t="invT">Invite a friend</h3><p class="mute" data-t="invP">They get 15 stars after their first paid visit. You get 25.</p>
+        <div class="copy"><span class="code" id="refCode" dir="ltr">—</span><button class="btn sm" id="copyRef" data-t="copy">Copy invite</button></div></div>
+      <div class="box"><h3 data-t="instT">Keep it on your home screen</h3><p class="mute" style="margin:0" data-t="instP">iPhone: Share, then Add to Home Screen. Android: menu, then Install app. It opens like an app.</p></div>
+    </div>
+    <div>
+      <div id="tickets"></div>
+      <div class="box"><h3 data-t="redT">Rewards</h3><p class="small" data-t="tellB">To use a reward, tell your barber before your service.</p><div class="rlist" id="mRewards"></div></div>
+      <div class="box"><h3 data-t="histT">Activity</h3><ul class="hist" id="hist"></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- STAFF -->
+<section id="staff" class="view"><div class="band">
+  <div class="row" style="justify-content:space-between;margin-bottom:20px"><h2 style="margin:0" data-t="stT">Staff desk</h2><div class="row"><a class="btn sm ghost" href="#" data-t="site">Website</a><button class="btn sm" id="stOut" data-t="lock">Lock</button></div></div>
+  <div id="pinBox" class="box" style="max-width:420px"><h3 data-t="pinT">Enter staff PIN</h3><input id="pin" class="otp" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN"><div class="err" id="pinErr"></div><button class="btn pri" id="pinGo" style="width:100%" data-t="unlock">Unlock</button><div class="demo" data-t="pinDemo">Demo PIN: 2580</div></div>
+  <div id="desk" hidden>
+    <div class="tabs" role="tablist" id="stTabs">
+      <button class="tab" role="tab" aria-selected="true" data-p="award" data-t="tAward">Add stars</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="redeem" data-t="tRedeem">Redeem code</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="over" data-t="tOver">Overview</button></div>
+    <div class="dash">
+      <div class="box" data-pane="award" style="grid-column:1/-1"><h3 data-t="awT">Add stars after payment</h3>
+        <div class="aw"><div class="awl">
+        <div class="o1"><label for="sPhone" data-t="cPhone">Client phone</label><input id="sPhone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" autocomplete="off"><div id="sMem"></div></div>
+        <div class="o3"><label for="sAmt" data-t="amtL">Amount paid (JOD)</label><input id="sAmt" type="number" min="0" step="0.01" inputmode="decimal">
+        <div class="calc" id="calc"></div>
+        <div class="row" style="margin-top:14px"><button class="btn pri" id="award" data-t="confirm">Confirm and add stars</button><button class="btn ghost" id="clr" data-t="clear">Clear</button></div></div>
+        </div><div class="awr o2"><label data-t="svcL">Tap services (or type the amount paid)</label><div class="svc" id="svc"></div></div></div>
+      </div>
+      <div class="box" data-pane="redeem" hidden><h3 data-t="rdT">Redeem a reward</h3>
+        <label for="rPhone" data-t="cPhone">Client phone</label><input id="rPhone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" autocomplete="off">
+        <div id="rInfo"></div></div>
+      <div data-pane="over" hidden><div class="stats" id="stats"></div><div class="box" style="margin-top:16px"><h3 data-t="lastT">Recent activity</h3><ul class="hist" id="sHist"></ul><button class="btn sm ghost" id="reset" style="margin-top:14px" data-t="reset">Reset demo data</button></div></div>
+      <details class="box" style="grid-column:1/-1"><summary style="cursor:pointer;min-height:32px"><h3 style="display:inline" data-t="rulesT">Rules the system applies for you</h3></summary><ul class="mute" style="padding-inline-start:18px;margin:0;display:grid;gap:6px;font-size:14px">
+        <li data-t="r1">1 star per 1 JOD paid, rounded down.</li><li data-t="r2">×2 base stars Sunday to Wednesday before 3 pm.</li><li data-t="r3">Orbiter +10%, Commander +20% on base stars.</li><li data-t="r4">+3 if the last visit was within 21 days.</li><li data-t="r5">First paid visit with an invite: +15 client, +25 inviter.</li><li data-t="r6">Do not add the value of services paid with stars.</li></ul></details>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<!-- LOGIN SHEET -->
+<div class="sheet" id="login" role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="in">
+  <button class="x" id="lgX" aria-label="Close">×</button>
+  <h2 id="lgT" data-t="lgT">Your stars</h2>
+  <div class="stp on" data-s="1"><p class="mute" data-t="lg1">Enter your mobile number. We'll send a 4-digit code.</p>
+    <label for="lgPhone" data-t="mobile">Mobile number</label><input id="lgPhone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" autocomplete="tel"><div class="err" id="lgErr1"></div>
+    <button class="btn pri" id="lgSend" style="width:100%" data-t="sendCode">Send code</button>
+    <button class="btn ghost" id="lgDemo" style="width:100%;margin-top:10px" data-t="tryDemo">Try the demo member</button></div>
+  <div class="stp" data-s="2"><p class="mute"><span data-t="lg2">Code sent to</span> <b id="lgTo" dir="ltr"></b></p>
+    <input id="lgOtp" class="otp" inputmode="numeric" maxlength="4" autocomplete="one-time-code" aria-label="Code"><div class="err" id="lgErr2"></div>
+    <button class="btn pri" id="lgVerify" style="width:100%" data-t="verify">Verify</button>
+    <div class="demo" id="lgDemoCode"></div></div>
+  <div class="stp" data-s="3"><p class="mute" data-t="lg3">New here. Two quick details and your card is ready.</p>
+    <label for="lgName" data-t="fName">First name</label><input id="lgName" autocomplete="given-name" maxlength="24">
+    <label for="lgBday" data-t="bMonth">Birthday month (for your gift)</label><select id="lgBday"></select>
+    <label for="lgRef" data-t="refL">Invite code (optional)</label><input id="lgRef" autocomplete="off" maxlength="8" style="text-transform:uppercase" dir="ltr"><div class="err" id="lgErr3"></div>
+    <button class="btn pri" id="lgCreate" style="width:100%" data-t="create">Create my card, +10 stars</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* =====================================================================
+   SETTINGS — the only lines you need to change. Keep the quote marks.
+   ===================================================================== */
+const SETTINGS = {
+  STARS_LINK:   'PASTE_STARS_LINK_HERE',   /* your SPACE Stars link from Google (ends with /exec) */
+  BOOKING_LINK: 'https://www.fresha.com',  /* SPACE's own booking page link */
+  OPEN_SAT_TO_THU: [11, 23],               /* opening hour, closing hour (24-hour clock) */
+  OPEN_FRIDAY:     [14, 23]
+};
+/* ===================================================================== */
+const STARS_URL=SETTINGS.STARS_LINK;
+const LIVE=/^https:/.test(STARS_URL);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='space_stars_proto_v1',PIN='2580',STAR_JOD=0.065,DAY=864e5;
+const CATS=[{id:'hb',en:'Hair & beard',ar:'الشعر واللحية'},{id:'pk',en:'Packages',ar:'الباقات'},{id:'tr',en:'Hair treatment',ar:'العناية بالشعر'},{id:'fs',en:'Face & skin',ar:'العناية بالبشرة'},{id:'wx',en:'Wax',ar:'الواكس'}];
+const SV=[
+{c:'hb',en:'Haircut',ar:'قص شعر',p:12},{c:'hb',en:'Haircut & beard',ar:'شعر ولحية',p:15},{c:'hb',en:'Haircut, beard & styling',ar:'شعر ولحية وستايل',p:17},{c:'hb',en:'Long hair scissor cut',ar:'قص شعر طويل بالمقص',p:15},{c:'hb',en:'Long hair scissor cut & beard',ar:'قص شعر طويل ولحية',p:20},{c:'hb',en:'Beard trim',ar:'تهذيب لحية',p:7},{c:'hb',en:'Beard trim & styling',ar:'لحية وستايل',p:10},{c:'hb',en:'Hair styling',ar:'تصفيف شعر',p:5},
+{c:'tr',en:'Deep scalp detox',ar:'ديتوكس فروة الرأس',p:10},{c:'tr',en:'Short hair treatment',ar:'علاج شعر قصير',p:30},{c:'tr',en:'Medium hair treatment',ar:'علاج شعر متوسط',p:40},{c:'tr',en:'Long hair treatment',ar:'علاج شعر طويل',p:60},
+{c:'fs',en:'Express facial',ar:'تنظيف بشرة سريع',p:7},{c:'fs',en:'Premium facial',ar:'تنظيف بشرة بريميام',p:20},
+{c:'wx',en:'Ear / nose wax',ar:'واكس أذن / أنف',p:5},{c:'wx',en:'Cheek wax',ar:'واكس خدود',p:3},{c:'wx',en:'Face wax',ar:'واكس وجه',p:5},
+{c:'pk',en:'Space Express',ar:'سبيس إكسبريس',p:19.99,reg:24,sen:'Haircut + beard trim + styling + express facial',sar:'شعر ولحية وتصفيف + تنظيف بشرة سريع'},
+{c:'pk',en:'Space Care · Express & Detox',ar:'سبيس كير · إكسبريس وديتوكس',p:27.99,reg:34,sen:'Space Express + scalp detox',sar:'سبيس إكسبريس + ديتوكس فروة الرأس'},
+{c:'pk',en:'Space Care · Premium',ar:'سبيس كير · بريميام',p:29.99,reg:37,sen:'Haircut + beard trim + styling + premium facial',sar:'شعر ولحية وتصفيف + تنظيف بشرة بريميام'},
+{c:'pk',en:'The Full Space',ar:'تجربة سبيس الكاملة',p:40,reg:52,sen:'Premium facial + scalp detox + ear / nose wax, with cut, beard and styling',sar:'شعر ولحية وتصفيف + تنظيف بشرة بريميام + ديتوكس + واكس الأذن والأنف'}];
+const RW=[{id:'sty',cost:60,v:5,en:'Hair styling',ar:'تصفيف شعر'},{id:'brd',cost:100,v:7,en:'Beard trim',ar:'تهذيب لحية'},{id:'exf',cost:100,v:7,en:'Express facial',ar:'تنظيف بشرة سريع'},{id:'dtx',cost:140,v:10,en:'Deep scalp detox',ar:'ديتوكس فروة الرأس'},{id:'cut',cost:200,v:12,en:'Free haircut',ar:'قصة شعر مجانية',pk:1},{id:'pf',cost:320,v:20,en:'Premium facial',ar:'تنظيف بشرة بريميام',pk:1},{id:'scp',cost:450,v:29.99,en:'Space Care Premium',ar:'باقة سبيس كير بريميام',pk:1}];
+const RK=[{min:0,m:1,en:'Explorer',ar:'مستكشف',pen:['Earn 1 star per JOD','10 welcome stars','Birthday +20'],par:['نجمة لكل دينار','١٠ نجوم ترحيب','+٢٠ بعيد ميلادك']},
+{min:4,m:1.1,en:'Orbiter',ar:'في المدار',pen:['4+ visits in 6 months','+10% stars on every visit','Priority when we are busy'],par:['٤ زيارات أو أكثر خلال ٦ أشهر','+١٠٪ نجوم على كل زيارة','أولوية بالأوقات المزدحمة']},
+{min:8,m:1.2,en:'Commander',ar:'قائد',pen:['8+ visits in 6 months','+20% stars on every visit','First to try new services and products'],par:['٨ زيارات أو أكثر خلال ٦ أشهر','+٢٠٪ نجوم على كل زيارة','أول من يجرب الخدمات والمنتجات الجديدة']}];
+const T={en:{},ar:{
+proto:'معاينة لصالون سبيس · تجربة النجوم بتحفظ البيانات على هالجهاز بس',nAbout:'مين إحنا',nTeam:'الفريق',nStars:'نجوم سبيس',nAcad:'الأكاديمية',nWork:'شغلنا',tocP:'شو في بهالموقع',abIn:'شو أحسن إشي بنعمله.',mIn:'اكبس على قسم وبتشوف الأسعار.',tmIn:'احكيلنا شو بدك، ومنختارلك الحلاق المناسب.',gIn:'أحلى قصّاتنا والمحل من جوّا.',sxIn:'التسجيل ببلاش. ١ دينار = ١ نجمة، والنجوم بتصير خدمات ببلاش.',vIn:'احجز، اتصل، أو تعال.',phNote:'لازم صورة هون',vidNote:'لازم فيديو هون',phTeam:'صورة الفريق: الخمس حلاقين بالمحل',phG1:'قصة جديدة عن قرب',phG2:'المحل من جوّا',phG3:'تحديد لحية، قبل وبعد',vidT:'فيديو تعليمي',acT:'أكاديمية سبيس: تعلّم الصنعة',acIn:'دروس قصيرة ببلاش وورش عملية من فريق سبيس، لأي حدا حابب يتعلم.',au1:'حلاقين جداد',au1p:'لسا بتبلّش بالأردن؟ تعلّم الأساسيات صح.',au2:'أي حدا حابب يتعلم',au2p:'تعلّم تظبط لحيتك وشعرك بالبيت.',au3:'أعضاء نجوم سبيس',au3p:'أول ناس بيحجزوا مقاعد الورش.',lv1:'مبتدئ',lv2:'متوسط',lv3:'للكل',c1:'عدّة الحلاق',c1p:'شو بتحتاج، شو ما بتحتاج، وكيف تحافظ عليها.',c2:'النظافة والتعقيم',c2p:'عدّة نظيفة وكرسي آمن، مع كل زبون.',c3:'أساسيات الفيد خطوة بخطوة',c3p:'الأمشاط، الدمج، وتشطيب نظيف.',c4:'تحديد اللحية',c4p:'شكل لحية بيناسب الوجه.',c5:'احكي مع الزبون أول',c5p:'استشارة دقيقتين بتمنع قصة غلط.',c6:'صوّر شغلك',c6p:'نصائح بسيطة بالموبايل لبوستات أحلى.',wsT:'ورشة عملية بسبيس',wsP:'مجموعات صغيرة وتطبيق حقيقي. المواعيد بتنزل على انستغرام.',wsB:'سجّل اهتمامك',nMenu:'الخدمات',nVisit:'زورنا',myStars:'نجومي',wa:'راسلنا واتساب',heroMore:'شوف كيف',drag:'اسحب ودوّر',abT:'مين إحنا',abP:'شباب حلاقين بدهم مكان مريح تقعد فيه مع صحابك، وشغل نظيف وراقي.',v1t:'قص شعر',v1p:'فيد، تيبر، وشعر طويل.',v2t:'لحية',v2p:'تهذيب، تحديد، وشكل بيناسبك.',v3t:'البشرة والفروة',v3p:'تنظيف بشرة وعلاجات للشعر.',tmT:'خمس حلاقين. خمس ستايلات.',tmP:'كل حلاق إله بصمته. احكيلنا شو الستايل اللي بدك ياه ومنختارلك الكرسي الصح.',st1:'سكن فيد وتيبر',st2:'نحت اللحية وتحديدها',st3:'الشعر الطويل والقص بالمقص',st4:'التكستشر والستايلنغ',st5:'تنظيف البشرة والعناية بالفروة',gT:'طالعين من الكرسي هلأ',gMore:'شوف أكثر على انستغرام @space_amman',sxT:'نجوم سبيس: خدمات ببلاش للزباين الدايمين',sxP:'الانضمام ببلاش برقم موبايلك بس. كل دينار بتدفعه بيجيبلك نجمة، والنجوم بتصير خدمات مجانية.',myStars2:'شوف نجومي',hT:'أوقات الدوام',h1:'السبت للخميس',h2:'الجمعة',hNote:'أوقات تجريبية لهاي المعاينة.',tellB:'عشان تستخدم مكافأة، احكي للحلاق قبل ما يبلّش.',
+h1a:'أكثر من مجرد قصة.',h1b:'هذه مساحتك.',heroP:'صالون حلاقة بعمّان، فاتحينه شباب. قصّات حلوة، لحى مرتّبة، وعناية بالبشرة.',joinCta:'انضم مجاناً واحصل على ١٠ نجوم',book:'احجز عبر Fresha',heroNote:'جديد: خدمات ببلاش مع نجوم سبيس.',
+stars:'نجوم',member:'عضو',yourName:'اسمك هنا',tapFlip:'اضغط للقلب',showChair:'اعرضه على الكرسي',
+howT:'ثلاث خطوات فقط.',howP:'مصمم للكرسي مش للأوراق. الحلاق يضيف نجومك بثواني.',s1t:'سجّل عالكاونتر',s1p:'الحلاق بيسجلك وبتاخذ ١٠ نجوم.',s2t:'اجمع مع كل زيارة',s2p:'نجمة لكل دينار. نجوم ×٢ من الأحد للأربعاء قبل ٣.',s3t:'استخدمها عالكرسي',s3p:'احكي للحلاق قبل ما يبلّش.',
+rwT:'شو بتجيبلك نجومك',rwP:'خدمات حقيقية من قائمة سبيس. كل ما كبرت المكافأة، زادت قيمتها.',bT:'المعزّزات',bP:'نجوم إضافية للعادات اللي بتخلي سبيس مليان.',
+b1t:'وقت الهدوء',b1p:'الأحد للأربعاء قبل ٣ العصر.',b2t:'خليك فريش',b2p:'ارجع خلال ٢١ يوم.',b3t:'جيب صاحبك',b3p:'إلك ٢٥ نجمة وإله ١٥ بعد أول زيارة مدفوعة.',b4t:'شهر ميلادك',b4p:'هدية من الفريق، مرة بالسنة.',
+rkT:'اطلع بالرتب',rkP:'رتبتك حسب زياراتك خلال آخر ٦ أشهر.',mT:'الخدمات والأسعار',mP:'أسعار واضحة وبدون مفاجآت. الباقات بتوفرلك لحد ١٢ دينار.',
+vT:'زورنا',vP:'تعال مباشرة، احجز أونلاين، اتصل أو ابعت واتساب.',vPhone:'هاتف وواتساب',vBook:'الحجز',vWhere:'الموقع',vMap:'عمّان · افتح بالخرائط',
+tT:'الشروط باختصار',t1:'نجومك بتضل فعالة طالما بتزورنا مرة كل ١٢ شهر على الأقل.',t2:'مكافأة وحدة بكل زيارة. الخدمات المدفوعة بالنجوم ما بتجيب نجوم.',t3:'القصة والمكافآت الأكبر تُستبدل من الأحد للأربعاء.',t4:'النجوم بدون قيمة نقدية وغير قابلة للتحويل.',staffLink:'دخول الموظفين (تجربة)',foot:'أكثر من مجرد قصة. هذه مساحتك.',
+welcome:'أهلاً من جديد',site:'الموقع',logout:'خروج',tapFlip2:'اضغط على البطاقة لعرض رمز العضوية',invT:'ادعُ صديق',invP:'إله ١٥ نجمة بعد أول زيارة مدفوعة، وإلك ٢٥.',copy:'انسخ الدعوة',instT:'خليه على شاشتك الرئيسية',instP:'آيفون: مشاركة ثم إضافة إلى الشاشة الرئيسية. أندرويد: القائمة ثم تثبيت التطبيق. بيفتح كأنه تطبيق.',redT:'المكافآت',histT:'النشاط',
+stT:'مكتب الموظفين',lock:'قفل',pinT:'أدخل رمز الموظف',unlock:'فتح',pinDemo:'رمز التجربة: 2580',tAward:'إضافة نجوم',tRedeem:'استبدال رمز',tOver:'نظرة عامة',awT:'أضف النجوم بعد الدفع',cPhone:'هاتف العميل',svcL:'اختر الخدمات (أو اكتب المبلغ المدفوع)',amtL:'المبلغ المدفوع (دينار)',confirm:'تأكيد وإضافة النجوم',clear:'مسح',rdT:'استبدال مكافأة',rCodeL:'رمز المكافأة من هاتف العميل',lastT:'آخر النشاطات',reset:'إعادة ضبط بيانات التجربة',
+rulesT:'القواعد اللي بيطبقها النظام عنك',r1:'نجمة لكل دينار مدفوع، بدون كسور.',r2:'×٢ للنجوم الأساسية من الأحد للأربعاء قبل ٣ عصراً.',r3:'في المدار +١٠٪، القائد +٢٠٪ على النجوم الأساسية.',r4:'+٣ إذا آخر زيارة كانت خلال ٢١ يوم.',r5:'أول زيارة مدفوعة بدعوة: +١٥ للعميل، +٢٥ للداعي.',r6:'لا تضف قيمة الخدمات المدفوعة بالنجوم.',
+lgT:'نجومك',lg1:'أدخل رقم موبايلك. رح نبعتلك رمز من ٤ أرقام.',mobile:'رقم الموبايل',sendCode:'أرسل الرمز',tryDemo:'جرّب حساب العضو التجريبي',lg2:'تم إرسال الرمز إلى',verify:'تحقق',lg3:'أول مرة؟ معلومتين وبطاقتك جاهزة.',fName:'الاسم الأول',bMonth:'شهر ميلادك (لهديتك)',refL:'رمز الدعوة (اختياري)',create:'أنشئ بطاقتي، +١٠ نجوم'}};
+const D={en:{badPhone:'Enter a Jordanian mobile like 0791234567',demoCode:c=>`Demo: your code is ${c}. In the live version it arrives by SMS or WhatsApp.`,badCode:'That code doesn\'t match. Try again.',needName:'Add your first name',badRef:'Invite code not found',welcomeStars:'Welcome stars',joined:n=>`Welcome to SPACE Stars, ${n}! +10 ★`,
+toNext:(n,r)=>`${n} ★ to go`,nextR:r=>`Next: ${r}`,allR:'You can redeem every reward',allP:'Pick something you love.',boostOn:'Double stars are live right now',boostOff:d=>`Next double-stars window: ${d}`,
+streakOn:d=>`Back within ${d} days for +3 streak stars`,streakFirst:'Your first visit unlocks streak bonuses',streakGone:'Streak reset. Your next visit starts a new one.',redeem:'Redeem',need:n=>`${n} more ★`,peak:'Sun–Wed',worth:v=>`Worth ${v} JOD`,
+tkT:'Show this to your barber',tkP:m=>`Valid for ${m} min · stars on hold`,cancel:'Cancel',copied:'Invite copied',copyFail:'Copy blocked here. Your code: ',visit:'Visit',reward:'Reward',refund:'Reward cancelled, stars returned',bday:'Birthday stars',streakL:'Fresh streak',offL:'Off-peak ×2',rankL:r=>`${r} bonus`,refIn:'Invite bonus',refOut:n=>`Invited ${n}`,
+notMem:'Not a member yet. Add them now:',quick:'Join and add stars',name:'Name',stars:'Stars',visits6:'Visits (6 mo)',base:'Base stars',total:'Stars to add',enterPhone:'Enter the client\'s phone to start',enterAmt:'Add services or type the amount paid',added:(n,s)=>`+${s} ★ for ${n}`,badPin:'Wrong PIN',
+noCode:'No reward with that code',expired:'This code has expired. Stars went back to the client.',serve:'Mark as served',served:'Reward used. Enjoy!',members:'Members',active:'Active (60 days)',out:'Stars outstanding',liab:'Reward liability',rewardsM:'Rewards this month',visitsM:'Visits this month',resetDone:'Demo data reset',
+months:['January','February','March','April','May','June','July','August','September','October','November','December'],skip:'Prefer not to say',days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],from:'from',earnN:n=>`earns ${n} ★`,save:n=>`save ${n} JOD`,jod:'JOD',lockedPeak:'Redeem Sun–Wed',empty:'No activity yet',ready:'Ready',use:'Use',notMemShort:'Not a member yet. Join them in the Add stars tab.',onePer:'Already used a reward today. One per visit.',openNow:'Open now',closedNow:'Closed now'},
+ar:{badPhone:'أدخل رقم موبايل أردني مثل 0791234567',demoCode:c=>`تجربة: الرمز هو ${c}. بالنسخة الحقيقية بيوصلك برسالة SMS أو واتساب.`,badCode:'الرمز غير صحيح. جرّب مرة ثانية.',needName:'أضف اسمك الأول',badRef:'رمز الدعوة غير موجود',welcomeStars:'نجوم الترحيب',joined:n=>`أهلاً فيك بنجوم سبيس يا ${n}! +١٠ ★`,
+toNext:n=>`باقي ${n} ★`,nextR:r=>`التالي: ${r}`,allR:'بتقدر تستبدل أي مكافأة',allP:'اختار اللي بتحبه.',boostOn:'النجوم المضاعفة شغالة هلأ',boostOff:d=>`النجوم المضاعفة الجاية: ${d}`,
+streakOn:d=>`ارجع خلال ${d} يوم وخذ +٣ نجوم`,streakFirst:'أول زيارة بتفتحلك مكافأة الاستمرارية',streakGone:'انتهت سلسلتك. زيارتك الجاية بتبدأ وحدة جديدة.',redeem:'استبدل',need:n=>`باقي ${n} ★`,peak:'الأحد–الأربعاء',worth:v=>`قيمتها ${v} دينار`,
+tkT:'اعرض هذا للحلاق',tkP:m=>`صالح لمدة ${m} دقيقة · النجوم محجوزة`,cancel:'إلغاء',copied:'تم نسخ الدعوة',copyFail:'النسخ غير متاح هنا. رمزك: ',visit:'زيارة',reward:'مكافأة',refund:'تم إلغاء المكافأة ورجعت النجوم',bday:'نجوم عيد الميلاد',streakL:'مكافأة الاستمرارية',offL:'وقت الهدوء ×٢',rankL:r=>`مكافأة ${r}`,refIn:'مكافأة الدعوة',refOut:n=>`دعوت ${n}`,
+notMem:'مش عضو لسا. سجّله هلأ:',quick:'سجّل وأضف النجوم',name:'الاسم',stars:'النجوم',visits6:'الزيارات (٦ أشهر)',base:'النجوم الأساسية',total:'النجوم المضافة',enterPhone:'أدخل رقم العميل للبدء',enterAmt:'اختر الخدمات أو اكتب المبلغ',added:(n,s)=>`+${s} ★ لـ ${n}`,badPin:'الرمز غير صحيح',
+noCode:'ما في مكافأة بهذا الرمز',expired:'انتهت صلاحية الرمز ورجعت النجوم للعميل.',serve:'تم تقديم الخدمة',served:'تم تقديم المكافأة!',members:'الأعضاء',active:'نشطين (٦٠ يوم)',out:'النجوم المستحقة',liab:'قيمة المكافآت المستحقة',rewardsM:'مكافآت هذا الشهر',visitsM:'زيارات هذا الشهر',resetDone:'تمت إعادة الضبط',
+months:['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],skip:'أفضل عدم الذكر',days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],from:'من',earnN:n=>`بتجيب ${n} ★`,save:n=>`وفّر ${n} دينار`,jod:'دينار',lockedPeak:'الاستبدال الأحد–الأربعاء',empty:'لا يوجد نشاط بعد',ready:'جاهزة',use:'استخدم',notMemShort:'مش عضو لسا. سجّله من تبويب إضافة نجوم.',onePer:'استخدم مكافأة اليوم. وحدة بكل زيارة.',openNow:'مفتوح هلأ',closedNow:'مسكّر هلأ'}};
+let lang='en';
+const L=()=>D[lang],nm=o=>o[lang]||o.en,num=n=>Number(n).toLocaleString(lang==='ar'?'ar-JO':'en-US'),dt=t=>new Date(t).toLocaleDateString(lang==='ar'?'ar-JO':'en-GB',{day:'numeric',month:'short'});
+
+/* storage */
+let mem={};
+const seed=()=>{const now=Date.now(),v=[150,120,75,44,23,9].map(d=>now-d*DAY);
+ const h=[{t:now-170*DAY,k:'welcomeStars',d:10},...v.map((t,i)=>({t,k:'visit',d:[15,17,20,15,30,17][i]})),{t:now-40*DAY,k:'reward',r:'sty',d:-60}];
+ return {members:{'0790000000':{name:'Yazan',phone:'0790000000',code:'SPC-7K2Q',ref:'YAZ25',bday:new Date().getMonth(),joined:now-170*DAY,stars:h.reduce((a,x)=>a+x.d,0),visits:v,hist:h,pend:[],refBy:null,bdayY:new Date().getFullYear()},
+ '0785551234':{name:'Laith',phone:'0785551234',code:'SPC-3HXA',ref:'LAI40',bday:-1,joined:now-60*DAY,stars:96,visits:[now-55*DAY,now-30*DAY,now-6*DAY],hist:[{t:now-6*DAY,k:'visit',d:24}],pend:[],refBy:null},
+ '0776669988':{name:'Sami',phone:'0776669988',code:'SPC-9PLM',ref:'SAM77',bday:-1,joined:now-200*DAY,stars:41,visits:[now-110*DAY],hist:[{t:now-110*DAY,k:'visit',d:12}],pend:[],refBy:null}},
+ session:null,staff:false,served:[]}};
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!db||!db.members)db=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+
+/* engine */
+const rankOf=m=>{const n=m.visits.filter(t=>Date.now()-t<183*DAY).length;let r=RK[0];RK.forEach(k=>{if(n>=k.min)r=k});return r};
+const offPeak=d=>{const g=d.getDay();return g<=3&&d.getHours()<15&&d.getHours()>=9};
+const nextBoost=()=>{const d=new Date();for(let i=0;i<8;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,10);if(x.getDay()<=3&&(i>0||d.getHours()<10))return `${L().days[x.getDay()]} 10:00`}return ''};
+function calc(m,amt,now=new Date()){const base=Math.floor(amt+1e-9),r=m?rankOf(m):RK[0],lines=[];if(base<=0)return {lines,total:0,base:0};
+ lines.push([L().base,base]);
+ if(offPeak(now))lines.push([L().offL,base]);
+ const rb=Math.round(base*(r.m-1));if(rb>0)lines.push([L().rankL(nm(r)),rb]);
+ if(m&&m.visits.length&&now-m.visits[m.visits.length-1]<=21*DAY)lines.push([L().streakL,3]);
+ if(m&&m.refBy&&!m.visits.length)lines.push([L().refIn,15]);
+ return {lines,total:lines.reduce((a,l)=>a+l[1],0),base}}
+const add=(m,k,d,extra={})=>{m.stars+=d;m.hist.push({t:Date.now(),k,d,...extra})};
+function sweep(){const now=Date.now();Object.values(db.members).forEach(m=>{m.pend=(m.pend||[]).filter(p=>{if(p.exp<now){add(m,'refund',p.cost);return false}return true});
+ if(m.bday===new Date().getMonth()&&m.bdayY!==new Date().getFullYear()){m.bdayY=new Date().getFullYear();add(m,'bday',20)}});save()}
+const label=h=>{const l=L();if(h.k==='visit')return l.visit;if(h.k==='reward'){const r=RW.find(x=>x.id===h.r);return `${l.reward}: ${r?nm(r):''}`}if(h.k==='refund')return l.refund;if(h.k==='bday')return l.bday;if(h.k==='refOut')return l.refOut(h.n||'');if(h.k==='refIn')return l.refIn;return l[h.k]||h.k};
+const genCode=(n,p='')=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s=p;for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
+const norm=v=>{let d=String(v).replace(/\D/g,'');if(d.startsWith('962'))d='0'+d.slice(3);if(d.length===9&&d[0]==='7')d='0'+d;return d};
+const validPhone=p=>/^07[789]\d{7}$/.test(p);
+
+/* ui helpers */
+const toast=s=>{const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)};
+const burst=el=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!el)return;const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span');s.className='spark';s.textContent='★';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';const a=Math.random()*6.28,d=60+Math.random()*90;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}};
+const countUp=(el,to)=>{const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=num(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+function applyLang(){setTimeout(()=>{try{openNow()}catch(e){}},0);const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';
+ $$('[data-t]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=lang==='ar'?(T.ar[e.dataset.t]||e.dataset.en):e.dataset.en});
+ $('#langBtn').textContent=lang==='ar'?'EN':'ع';
+ $('#lgBday').innerHTML=`<option value="-1">${esc(L().skip)}</option>`+L().months.map((m,i)=>`<option value="${i}">${esc(m)}</option>`).join('');
+ renderSite();renderApp();renderStaff()}
+
+/* public site */
+let cat='hb';
+function renderSite(){const l=L();
+ $('#rail').innerHTML=RW.map(r=>`<div class="rw${r.cost>=200?' big':''}"><div class="cost">${num(r.cost)}<small>★</small></div><p class="small">${esc(l.worth(num(r.v)))}${r.pk?' · '+esc(l.peak):''}</p><h3>${esc(nm(r))}</h3></div>`).join('');
+ const rk=$('#ranks');if(rk)rk.innerHTML=RK.map(r=>`<div class="rank"><span class="chip">★ ${esc(nm(r))}</span><ul>${(lang==='ar'?r.par:r.pen).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ $('#tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===cat}" data-c="${c.id}">${esc(nm(c))}</button>`).join('');
+ $('#menuList').innerHTML=SV.filter(s=>s.c===cat).map((s,i)=>`<div class="mi" style="animation-delay:${i*40}ms"><b>${esc(nm(s))}</b><span class="pr">${num(s.p)} ${esc(l.jod)}</span><span class="sub">${s.reg?esc(lang==='ar'?s.sar:s.sen):''}</span><span class="earn">${s.reg?esc(l.save(num(+(s.reg-s.p).toFixed(2))))+' · ':''}${esc(l.earnN(num(Math.floor(s.p))))}</span></div>`).join('')}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderSite()}});
+const railStep=d=>{const r=$('#rail');r.scrollBy({left:d*(lang==='ar'?-1:1)*r.clientWidth*.8,behavior:'smooth'})};
+$('#rPrev').onclick=()=>railStep(-1);$('#rNext').onclick=()=>railStep(1);
+$('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')railStep(lang==='ar'?-1:1);if(e.key==='ArrowLeft')railStep(lang==='ar'?1:-1)});
+
+/* member app */
+let qrDone='';
+function renderApp(){const m=db.session&&db.members[db.session];if(!m)return;const l=L(),r=rankOf(m);
+ $('#mName').textContent=m.name;$('#mCardName').textContent=m.name;$('#mRank').textContent='★ '+nm(r);
+ $('#mCode1').textContent=m.code;$('#mCode2').textContent=m.code;$('#refCode').textContent=m.ref;
+ countUp($('#mBal'),m.stars);
+ const nx=RW.find(x=>x.cost>m.stars),prev=[...RW].reverse().find(x=>x.cost<=m.stars);
+ if(nx){$('#nextT').textContent=l.toNext(num(nx.cost-m.stars));$('#nextP').textContent=l.nextR(nm(nx));const lo=0;$('#ringFg').style.strokeDashoffset=264*(1-Math.min(1,(m.stars-lo)/nx.cost))}
+ else{$('#nextT').textContent=l.allR;$('#nextP').textContent=l.allP;$('#ringFg').style.strokeDashoffset=0}
+ const on=offPeak(new Date());$('#boost').className='boost'+(on?'':' off');$('#boostT').textContent=on?l.boostOn:l.boostOff(nextBoost());
+ const lv=m.visits[m.visits.length-1],left=lv?21-Math.floor((Date.now()-lv)/DAY):null;
+ $('#streak').className='boost'+(left>0?'':' off');$('#streakT').textContent=lv?(left>0?l.streakOn(num(left)):l.streakGone):l.streakFirst;
+ const peakOk=new Date().getDay()<=3;
+ $('#mRewards').innerHTML=RW.map(x=>{const can=m.stars>=x.cost&&(!x.pk||peakOk);return `<div class="ritem${m.stars>=x.cost?'':' lock'}"><span class="c">${num(x.cost)}</span><div><b>${esc(nm(x))}</b><div class="small">${esc(l.worth(num(x.v)))}${x.pk?' · '+esc(l.peak):''}</div></div>${can?`<span class="pos">✓ ${esc(l.ready)}</span>`:`<span class="small">${esc(m.stars<x.cost?l.need(num(x.cost-m.stars)):l.lockedPeak)}</span>`}</div>`}).join('');
+ $('#tickets').innerHTML=(m.pend||[]).map(p=>{const x=RW.find(r=>r.id===p.r);return `<div class="ticket"><b>${esc(l.tkT)}</b><div class="code" dir="ltr">${esc(p.code)}</div><div class="row" style="justify-content:space-between"><span>${esc(nm(x))} · ${esc(l.tkP(Math.max(1,Math.ceil((p.exp-Date.now())/6e4))))}</span><button class="btn sm" style="background:#1a0e02;color:var(--ink);border:0" data-cx="${esc(p.code)}">${esc(l.cancel)}</button></div></div>`}).join('');
+ const h=[...m.hist].reverse().slice(0,12);
+ $('#hist').innerHTML=h.length?h.map(x=>`<li><div>${esc(label(x))}<div class="d">${esc(dt(x.t))}</div></div><span class="${x.d>=0?'pos':'neg'}">${x.d>=0?'+':''}${num(x.d)} ★</span></li>`).join(''):`<li class="mute">${esc(l.empty)}</li>`;
+ if(qrDone!==m.code){const q=$('#qr');q.innerHTML='';try{new QRCode(q,{text:'SPACE:'+m.code+':'+m.phone,width:100,height:100,colorDark:'#0b0b0c',colorLight:'#f4efe6'});qrDone=m.code}catch(e){q.textContent=m.code}}}
+$('#mRewards').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const m=db.members[db.session],x=RW.find(r=>r.id===b.dataset.r);if(!m||m.stars<x.cost)return;
+ m.stars-=x.cost;m.pend=m.pend||[];m.pend.push({code:genCode(6),r:x.id,cost:x.cost,exp:Date.now()+15*6e4});save();renderApp();burst(b);window.scrollTo({top:0,behavior:'smooth'})});
+$('#tickets').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(!b)return;const m=db.members[db.session];const i=m.pend.findIndex(p=>p.code===b.dataset.cx);if(i>-1){m.stars+=m.pend[i].cost;m.pend.splice(i,1);save();renderApp();toast(L().refund)}});
+$('#copyRef').onclick=async()=>{const m=db.members[db.session];const txt=lang==='ar'?`انضم لنجوم سبيس واستخدم رمزي ${m.ref} وخذ ١٥ نجمة بعد أول زيارة`:`Join SPACE Stars with my code ${m.ref} and get 15 stars after your first visit`;try{await navigator.clipboard.writeText(txt);toast(L().copied)}catch(e){toast(L().copyFail+m.ref)}};
+$('#logout').onclick=()=>{db.session=null;save();location.hash=''};
+
+/* login */
+let pendingPhone='',otp='';
+const step=n=>$$('#login .stp').forEach(s=>s.classList.toggle('on',s.dataset.s==n));
+const openLogin=()=>{step(1);['#lgErr1','#lgErr2','#lgErr3'].forEach(s=>$(s).textContent='');$('#login').classList.add('on');setTimeout(()=>$('#lgPhone').focus(),300)};
+const closeLogin=()=>$('#login').classList.remove('on');
+const enter=p=>{db.session=p;save();closeLogin();qrDone='';if(location.hash==='#card')route();else location.hash='card'};
+const goStars=()=>{if(LIVE){const w=window.open(STARS_URL,'_blank');if(!w)location.href=STARS_URL;return true}return false};
+$$('[data-join]').forEach(b=>b.onclick=()=>{if(!goStars())openLogin()});
+$('#meBtn').onclick=()=>{if(goStars())return;db.session?location.hash='card':openLogin()};
+$('#lgX').onclick=closeLogin;$('#login').addEventListener('click',e=>{if(e.target.id==='login')closeLogin()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLogin()});
+$('#lgSend').onclick=()=>{const p=norm($('#lgPhone').value);if(!validPhone(p)){$('#lgErr1').textContent=L().badPhone;return}
+ pendingPhone=p;otp=String(Math.floor(1000+Math.random()*9000));$('#lgTo').textContent=p;$('#lgDemoCode').textContent=L().demoCode(otp);$('#lgOtp').value='';step(2);setTimeout(()=>$('#lgOtp').focus(),200)};
+$('#lgPhone').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgSend').click()});
+$('#lgVerify').onclick=()=>{if($('#lgOtp').value.trim()!==otp){$('#lgErr2').textContent=L().badCode;return}
+ if(db.members[pendingPhone])enter(pendingPhone);else{step(3);setTimeout(()=>$('#lgName').focus(),200)}};
+$('#lgOtp').addEventListener('input',e=>{if(e.target.value.length===4)$('#lgVerify').click()});
+$('#lgDemo').onclick=()=>{if(!db.members['0790000000'])db=seed();enter('0790000000')};
+const createMember=(phone,name,bday,refCode)=>{const ref=refCode?Object.values(db.members).find(x=>x.ref===refCode.toUpperCase()):null;
+ const m={name,phone,code:genCode(4,'SPC-'),ref:(name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()||'SPC')+genCode(2),bday,joined:Date.now(),stars:0,visits:[],hist:[],pend:[],refBy:ref?ref.phone:null};
+ add(m,'welcomeStars',10);db.members[phone]=m;save();return m};
+$('#lgCreate').onclick=()=>{const n=$('#lgName').value.trim(),rc=$('#lgRef').value.trim();if(!n){$('#lgErr3').textContent=L().needName;return}
+ if(rc&&!Object.values(db.members).some(x=>x.ref===rc.toUpperCase())){$('#lgErr3').textContent=L().badRef;return}
+ const m=createMember(pendingPhone,n,+$('#lgBday').value,rc);sweep();enter(pendingPhone);toast(L().joined(m.name));setTimeout(()=>burst($('#mCard')),500)};
+
+/* staff */
+let pane='award';
+const curMem=()=>db.members[norm($('#sPhone').value)];
+let memKey='';
+function renderCalc(){const l=L(),p=norm($('#sPhone').value),m=db.members[p],amt=parseFloat($('#sAmt').value)||0;
+ const mk=p+'|'+lang+'|'+(m?m.stars:'new');
+ if(mk===memKey){}
+ else if(!validPhone(p)){$('#sMem').innerHTML=`<div class="mem mute">${esc(l.enterPhone)}</div>`}
+ else if(m){const r=rankOf(m);$('#sMem').innerHTML=`<div class="mem"><b>${esc(m.name)}</b> · ★ ${esc(nm(r))} · ${num(m.stars)} ★ · ${esc(l.visits6)}: ${num(m.visits.filter(t=>Date.now()-t<183*DAY).length)}</div>`}
+ else $('#sMem').innerHTML=`<div class="mem">${esc(l.notMem)}<input id="qName" placeholder="${esc(l.name)}" style="margin-top:8px" maxlength="24"></div>`;
+ memKey=mk;
+ const c=calc(m,amt);$('#calc').innerHTML=c.total?c.lines.map(x=>`<div><span>${esc(x[0])}</span><b>+${num(x[1])}</b></div>`).join('')+`<div class="tot"><span>${esc(l.total)}</span><span>+${num(c.total)} ★</span></div>`:`<span class="mute">${esc(l.enterAmt)}</span>`;
+ $('#award').textContent=m||!validPhone(p)?(lang==='ar'?T.ar.confirm:'Confirm and add stars'):l.quick;
+ $('#award').disabled=!(validPhone(p)&&c.total>0)}
+function renderStaff(){const l=L();$('#svc').innerHTML=SV.filter(s=>s.c!=='tr'||s.p<=10).map((s,i)=>`<button data-i="${SV.indexOf(s)}">${esc(nm(s))} · ${num(s.p)}</button>`).join('');
+ $('#pinBox').hidden=db.staff;$('#desk').hidden=!db.staff;
+ $$('#stTabs .tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===pane));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==pane);
+ if(!db.staff)return;renderCalc();
+ const ms=Object.values(db.members),now=Date.now(),mo=new Date(new Date().getFullYear(),new Date().getMonth(),1).getTime();
+ const out=ms.reduce((a,m)=>a+m.stars+(m.pend||[]).reduce((b,p)=>b+p.cost,0),0);
+ const st=[[l.members,num(ms.length)],[l.active,num(ms.filter(m=>m.visits.some(t=>now-t<60*DAY)).length)],[l.visitsM,num(ms.reduce((a,m)=>a+m.visits.filter(t=>t>=mo).length,0))],[l.out,num(out)+' ★'],[l.liab,'≈ '+num(Math.round(out*STAR_JOD))+' '+l.jod],[l.rewardsM,num(ms.reduce((a,m)=>a+m.hist.filter(h=>h.k==='reward'&&h.t>=mo).length,0))]];
+ $('#stats').innerHTML=st.map(s=>`<div class="tile"><div class="big">${esc(s[1])}</div><span class="mute">${esc(s[0])}</span></div>`).join('');
+ const all=ms.flatMap(m=>m.hist.map(h=>({...h,n:m.name}))).sort((a,b)=>b.t-a.t).slice(0,10);
+ $('#sHist').innerHTML=all.map(x=>`<li><div><b>${esc(x.n)}</b> · ${esc(label(x))}<div class="d">${esc(dt(x.t))}</div></div><span class="${x.d>=0?'pos':'neg'}">${x.d>=0?'+':''}${num(x.d)} ★</span></li>`).join('')}
+$('#pinGo').onclick=()=>{if($('#pin').value===PIN){db.staff=true;save();$('#pin').value='';$('#pinErr').textContent='';renderStaff()}else $('#pinErr').textContent=L().badPin};
+$('#pin').addEventListener('input',e=>{if(e.target.value.length===4)$('#pinGo').click()});
+$('#stOut').onclick=()=>{db.staff=false;save();renderStaff()};
+$('#stTabs').addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(t){pane=t.dataset.p;renderStaff()}});
+$('#sPhone').addEventListener('input',renderCalc);$('#sAmt').addEventListener('input',renderCalc);
+$('#svc').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const v=(parseFloat($('#sAmt').value)||0)+SV[+b.dataset.i].p;$('#sAmt').value=+v.toFixed(2);renderCalc()});
+$('#clr').onclick=()=>{$('#sPhone').value='';$('#sAmt').value='';renderCalc()};
+$('#award').onclick=()=>{const p=norm($('#sPhone').value),amt=parseFloat($('#sAmt').value)||0;let m=db.members[p];
+ if(!m){const n=($('#qName')&&$('#qName').value.trim());if(!n){$('#qName')&&$('#qName').focus();toast(L().needName);return}m=createMember(p,n,-1,'')}
+ const c=calc(m,amt),first=!m.visits.length,ref=m.refBy&&db.members[m.refBy];
+ m.visits.push(Date.now());add(m,'visit',c.total,{amt});
+ if(first&&ref){add(ref,'refOut',25,{n:m.name})}
+ save();burst($('#award'));toast(L().added(m.name,num(c.total)));$('#sAmt').value='';renderStaff();renderApp()};
+function renderRedeem(){const l=L(),m=db.members[norm($('#rPhone').value)];
+ if(!m){$('#rInfo').innerHTML=validPhone(norm($('#rPhone').value))?`<div class="err">${esc(l.notMemShort)}</div>`:'';return}
+ const peakOk=new Date().getDay()<=3,today=new Date().toDateString(),usedToday=m.hist.some(h=>h.k==='reward'&&new Date(h.t).toDateString()===today);
+ $('#rInfo').innerHTML=`<div class="mem"><b>${esc(m.name)}</b> · ${num(m.stars)} ★</div>`+(usedToday?`<div class="err">${esc(l.onePer)}</div>`:'')+`<div class="rlist" style="margin-top:12px">${RW.map(x=>{const can=!usedToday&&m.stars>=x.cost&&(!x.pk||peakOk);return `<div class="ritem${m.stars>=x.cost?'':' lock'}"><span class="c">${num(x.cost)}</span><div><b>${esc(nm(x))}</b><div class="small">${esc(l.worth(num(x.v)))}${x.pk?' · '+esc(l.peak):''}</div></div>${can?`<button class="btn sm pri" data-use="${x.id}">${esc(l.use)}</button>`:`<span class="small">${esc(m.stars<x.cost?l.need(num(x.cost-m.stars)):usedToday?'—':l.lockedPeak)}</span>`}</div>`}).join('')}</div>`}
+$('#rPhone').addEventListener('input',renderRedeem);
+$('#rInfo').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;const m=db.members[norm($('#rPhone').value)],x=RW.find(r=>r.id===b.dataset.use);if(!m||m.stars<x.cost)return;
+ m.stars-=x.cost;m.hist.push({t:Date.now(),k:'reward',r:x.id,d:-x.cost});save();burst(b);toast(L().served);renderRedeem();renderApp()});
+$('#reset').onclick=()=>{db=seed();save();toast(L().resetDone);renderStaff()};
+
+/* routing */
+function route(){const h=location.hash.slice(1);sweep();
+ const v=h==='card'&&db.session&&db.members[db.session]?'app':h==='staff'?'staff':'site';
+ $$('.view').forEach(x=>x.classList.toggle('on',x.id===v));
+ if(h==='card'&&!(db.session&&db.members[db.session])){openLogin()}
+ if(v!=='site')window.scrollTo(0,0);
+ $('#meBtn').textContent=db.session?(lang==='ar'?T.ar.myStars:'My Stars'):(lang==='ar'?'دخول':'Log in');
+ if(v==='app')renderApp();if(v==='staff')renderStaff()}
+addEventListener('hashchange',route);
+$('#langBtn').onclick=()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem(KEY+'_l',lang)}catch(e){}applyLang();route()};
+
+/* 3D tilt + flip */
+$$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add('live');c.style.setProperty('--ry',(x*22)+'deg');c.style.setProperty('--rx',(-y*18)+'deg')});
+ c.addEventListener('pointerleave',()=>{c.classList.remove('live');c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')});
+ c.addEventListener('click',()=>{c.classList.remove('live');c.classList.toggle('flipped')})});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+
+/* starfield */
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,px=0,py=0;const stars=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),z:Math.random()*.9+.1,o:Math.random()*6.28}));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const size=()=>{W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+const draw=t=>{cx.clearRect(0,0,W,H);stars.forEach(s=>{if(!still)s.y-=.00006*s.z;if(s.y<0)s.y=1;const x=(s.x+px*.02*s.z)*W,y=(s.y+py*.02*s.z)*H,a=.25+.55*Math.abs(Math.sin(t/1400+s.o))*s.z;cx.fillStyle=s.z>.85?`rgba(255,182,92,${a})`:`rgba(244,239,230,${a})`;cx.beginPath();cx.arc(x,y,s.z*1.4*devicePixelRatio,0,6.28);cx.fill()});if(!still)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+
+/* 3D logo prism: drag to spin */
+{const pr=$('#prism'),N=22;let h='';for(let i=0;i<N;i++){const z=(i-(N-1)/2)*2.4;h+=`<i class="${i===N-1?'f':i===0?'b':''}" style="transform:translateZ(${z}px)${i===0?' rotateY(180deg)':''}"></i>`}pr.innerHTML=h;
+ let ry=-24,rx=8,vy=.25,drag=false,lx=0,ly=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const paint=()=>{pr.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
+ const w=$('#prismWrap');w.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;w.setPointerCapture(e.pointerId)});
+ w.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-lx)*.25;ry+=vy;rx=Math.max(-30,Math.min(30,rx-(e.clientY-ly)*.2));lx=e.clientX;ly=e.clientY;paint()});
+ const up=()=>{drag=false};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
+ const tick=()=>{if(!drag){vy+= (0.25*(vy<0?-1:1)-vy)*.03;ry+=vy;rx+=(8-rx)*.02;paint()}requestAnimationFrame(tick)};paint();if(!still)requestAnimationFrame(tick)}
+/* booking + hours from SETTINGS */
+$$('a[href="https://www.fresha.com"]').forEach(a=>a.href=SETTINGS.BOOKING_LINK);
+const hh=n=>String(n).padStart(2,'0')+':00';
+$('#hrsA').textContent=hh(SETTINGS.OPEN_SAT_TO_THU[0])+' – '+hh(SETTINGS.OPEN_SAT_TO_THU[1]);
+$('#hrsB').textContent=hh(SETTINGS.OPEN_FRIDAY[0])+' – '+hh(SETTINGS.OPEN_FRIDAY[1]);
+/* open now */
+const openNow=()=>{const d=new Date(),h=d.getHours()+d.getMinutes()/60,r=d.getDay()===5?SETTINGS.OPEN_FRIDAY:SETTINGS.OPEN_SAT_TO_THU,o=h>=r[0]&&h<r[1],el=$('#openNow');el.style.color=o?'var(--ok)':'var(--mute)';el.lastElementChild.textContent=o?L().openNow:L().closedNow};
+/* hero balance teaser */
+setTimeout(()=>countUp($('#heroBal'),10),600);
+
+try{const s=localStorage.getItem(KEY+'_l');if(s==='ar')lang='ar'}catch(e){}
+if(LIVE){const sl=$('a[href="#staff"]');if(sl)sl.parentElement.remove();$('.banner')&&$('.banner').remove();const hn=$('[data-t="hNote"]');if(hn)hn.remove()}
+sweep();applyLang();route();
+/* ===== Guided loyalty walkthrough: starts by itself on the first visit, replay any time ===== */
+{
+const TS=[
+ {v:'site',sel:null,en:['SPACE Stars','How the loyalty system works, in about a minute. A real barbershop, a real reward system. Tap <b>Next</b> or use the arrow keys.'],ar:['نجوم سبيس','كيف بيشتغل نظام الولاء، بدقيقة تقريباً. محل حلاقة حقيقي ونظام مكافآت حقيقي. اكبسوا <b>التالي</b> أو استعملوا الأسهم.']},
+ {v:'site',sel:'#stars .steps',en:['One rule','<b>1 JOD = 1 star.</b> Clients join free at the counter and get 10 welcome stars. Nothing to download.'],ar:['قاعدة وحدة','<b>دينار = نجمة.</b> الزبون بيسجّل ببلاش على الكاونتر وبياخد ١٠ نجوم ترحيب. ما في إشي ينزّلوه.']},
+ {v:'site',sel:'#heroCard',en:['A card on the phone','Every member gets a card with a code and a QR. They show it at the chair. No plastic, no paper stamps.'],ar:['بطاقة على الموبايل','كل عضو إله بطاقة فيها كود وQR. بيفرجيها على الكرسي. بدون بلاستيك وبدون ختم ورق.']},
+ {v:'site',sel:'#rail',en:['Stars buy real services','From a 60-star styling to a free haircut at 200. Bigger rewards are worth more per star, so people keep coming back.'],ar:['النجوم بتجيب خدمات حقيقية','من تصفيف بـ٦٠ نجمة لقصّة ببلاش بـ٢٠٠. كل ما كبرت المكافأة زادت قيمة النجمة، فالناس بترجع.']},
+ {v:'site',sel:'#stars .tiles',en:['Boosts fill quiet hours','<b>×2</b> on slow mornings moves visits to empty chairs. <b>+3</b> for coming back within 21 days builds a habit. Friends and birthdays add more.'],ar:['المعزّزات بتعبّي الأوقات الهادية','<b>×٢</b> الصبح بالأيام الهادية بتنقل الزيارات للكراسي الفاضية. <b>+٣</b> إذا رجعتوا خلال ٢١ يوم بتبني عادة. والأصحاب وعيد الميلاد بيزيدوا.']},
+ {v:'app',sel:'#mCard',en:['What a member sees','This is a sample member. Their balance, their rank and their code, all in one place.'],ar:['شو بيشوف العضو','هاد عضو تجريبي. رصيده ورتبته والكود تبعه، كلهم بمكان واحد.']},
+ {v:'app',sel:'#app .next',en:['The next reward','A ring shows how close they are. A clear next step is what brings people back.'],ar:['المكافأة الجاية','دائرة بتبيّن قديش قرّبوا. خطوة جاية واضحة هي اللي بترجّع الناس.']},
+ {v:'app',sel:'#boost',en:['Live boosts and streaks','The card tells them when the next double-stars window opens, and how long their streak lasts.'],ar:['معزّزات وسلسلة زيارات','البطاقة بتقلهم إمتى بتفتح النجوم الدبل الجاية، وقديش باقي على السلسلة.']},
+ {v:'app',sel:'#mRewards',en:['Redeem in one tap','They pick a reward and get a code that lasts 15 minutes. The barber enters it. Unused codes refund the stars.'],ar:['استبدال بكبسة','بيختاروا مكافأة وبياخدوا كود صالح ١٥ دقيقة. الحلاق بيدخّله. الكود اللي ما انستعمل بترجع نجومه.']},
+ {v:'staff',sel:'#sPhone',pre:'staff',en:['Two taps for staff','At the counter: client phone, amount paid, confirm. That is all the barber does.'],ar:['كبستين للموظف','على الكاونتر: رقم الزبون، المبلغ، تأكيد. هاد كل اللي بيعمله الحلاق.']},
+ {v:'staff',sel:'#calc',pre:'calc',en:['The system does the maths','Base stars, off-peak, rank bonus and streak are added automatically, so nobody calculates by hand.'],ar:['النظام بيحسب','النجوم الأساسية والوقت الهادي وبونص الرتبة والسلسلة بتنضاف لحالها، وما حدا بيحسب بإيده.']},
+ {v:'site',sel:null,last:1,en:['Your turn','Try it yourself. The demo keeps data on this device only. The same rules fit any business with regulars: cafés, salons, gyms, clinics.'],ar:['دوركم','جرّبوه بنفسكم. النسخة التجريبية بتحفظ البيانات على هالجهاز بس. نفس القواعد بتزبط لأي بزنس إله زباين دايمين: كافيهات، صالونات، جيمات، عيادات.']}
+];
+const UI={en:{next:'Next',back:'Back',skip:'Skip the tour',step:(a,b)=>`Step ${a} of ${b}`,mem:'Open the member card',staff:'Open the staff desk',site:'Explore the website',again:'How it works'},
+          ar:{next:'التالي',back:'رجوع',skip:'تخطّوا الجولة',step:(a,b)=>`خطوة ${a} من ${b}`,mem:'افتحوا بطاقة العضو',staff:'افتحوا شاشة الموظفين',site:'تصفّحوا الموقع',again:'كيف بيشتغل'}};
+const U=()=>UI[lang==='ar'?'ar':'en'];
+let i=0,el=null;
+const box=document.createElement('div');box.id='tour';box.innerHTML='<div class="hole none"></div><div class="tip" role="dialog" aria-modal="true" aria-live="polite"></div>';box.hidden=true;document.body.appendChild(box);
+const hole=box.querySelector('.hole'),tip=box.querySelector('.tip');
+const go=h=>{if(location.hash!=='#'+h){location.hash=h}else route()};
+function prep(s){
+ if(s.v==='app'){if(!db.members['0790000000'])db=seed();db.session='0790000000';save();go('card')}
+ else if(s.v==='staff'){db.staff=true;save();go('staff');renderStaff();
+   const ph=$('#sPhone');if(ph&&!ph.value){ph.value='0790000000';ph.dispatchEvent(new Event('input',{bubbles:true}))}
+   const a=$('#sAmt');if(a&&!a.value){a.value='12';a.dispatchEvent(new Event('input',{bubbles:true}))}
+   try{renderCalc()}catch(e){}}
+ else{if(location.hash==='#card'||location.hash==='#staff'){history.replaceState(null,'',location.pathname+location.search);route()}}
+}
+function place(){
+ const s=TS[i];el=s.sel?$(s.sel):null;
+ if(el&&el.offsetParent!==null){const r=el.getBoundingClientRect(),p=8;
+   hole.classList.remove('none');Object.assign(hole.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+p*2+'px',height:r.height+p*2+'px'});
+   const tw=tip.offsetWidth,th=tip.offsetHeight;let top=r.bottom+18;if(top+th>innerHeight-12)top=Math.max(12,r.top-th-18);
+   let left=Math.min(Math.max(12,r.left),innerWidth-tw-12);
+   if(top<12||(top<r.bottom&&top+th>r.top)){top=Math.max(12,(innerHeight-th)/2);left=r.right+18+tw<innerWidth?r.right+18:Math.max(12,r.left-tw-18)}
+   tip.style.top=top+'px';tip.style.left=left+'px'}
+ else{hole.classList.add('none');tip.style.top=Math.max(12,(innerHeight-tip.offsetHeight)/2)+'px';tip.style.left=(innerWidth-tip.offsetWidth)/2+'px'}
+}
+function show(n){
+ i=Math.max(0,Math.min(TS.length-1,n));const s=TS[i],u=U(),t=s[lang==='ar'?'ar':'en'];
+ prep(s);
+ tip.innerHTML=`<div class="k"><span>${u.step(i+1,TS.length)}</span><span>★ SPACE Stars</span></div><h3>${t[0]}</h3><p>${t[1]}</p>`+
+  (s.last?`<div class="end" style="margin-top:14px"><button class="btn pri" data-x="mem">${u.mem}</button><button class="btn" data-x="staff">${u.staff}</button><button class="btn ghost" data-x="site">${u.site}</button></div>`:'')+
+  `<div class="bar"><i style="width:${(i+1)/TS.length*100}%"></i></div><div class="ctl"><button class="skip" data-x="skip">${u.skip}</button><div class="row">${i?`<button class="btn sm ghost" data-x="back">${u.back}</button>`:''}${s.last?'':`<button class="btn sm pri" data-x="next">${u.next}</button>`}</div></div>`;
+ setTimeout(()=>{el=s.sel?$(s.sel):null;if(el){el.scrollIntoView({block:s.up?'start':'center',behavior:'smooth'})}setTimeout(place,450)},120);
+ const nb=tip.querySelector('[data-x=next]')||tip.querySelector('[data-x=mem]');if(nb)setTimeout(()=>nb.focus({preventScroll:true}),500);
+}
+function open(){box.hidden=false;box.classList.add('on');document.documentElement.style.overflow='hidden';show(0)}
+function close(to){box.classList.remove('on');box.hidden=true;document.documentElement.style.overflow='';try{localStorage.setItem(KEY+'_tour','1')}catch(e){}
+ if(to==='mem'){go('card')}else if(to==='staff'){db.staff=false;save();go('staff');renderStaff()}else{if(location.hash==='#card'||location.hash==='#staff'){location.hash=''}window.scrollTo({top:0,behavior:'smooth'})}}
+tip.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+ if(x==='next')show(i+1);else if(x==='back')show(i-1);else if(x==='skip')close();else close(x)});
+document.addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(lang==='ar'?i-1:i+1);if(e.key==='ArrowLeft')show(lang==='ar'?i+1:i-1)});
+addEventListener('resize',()=>{if(!box.hidden)place()});addEventListener('scroll',()=>{if(!box.hidden)place()},{passive:true});
+/* replay button in the nav */
+const nb=document.createElement('button');nb.className='btn sm ghost tour-btn';nb.id='tourBtn';nb.type='button';nb.innerHTML='<span class="tb-l">'+U().again+'</span><span class="tb-s">▶</span>';nb.setAttribute('aria-label',U().again);nb.onclick=open;
+const row=$('#langBtn').parentElement;row.insertBefore(nb,row.firstChild);
+$('#langBtn').addEventListener('click',()=>{nb.querySelector('.tb-l').textContent=U().again;nb.setAttribute('aria-label',U().again);if(!box.hidden)show(i)});
+window.spaceTour={open,show};
+let seen=false;try{seen=localStorage.getItem(KEY+'_tour')==='1'}catch(e){}
+const q=new URLSearchParams(location.search);
+if(q.get('tour')!=='0'&&(!seen||q.get('tour')==='1')&&!location.hash)setTimeout(open,900);
+}
+
+}
+</script>
+</body>
+</html>

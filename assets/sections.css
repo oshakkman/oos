@@ -1,0 +1,9 @@
+/* Home page controls, matched to the RAFIQ guide: a gold progress line under the header,
+   and numbered section labels. Free scrolling, no snapping, so nothing gets skipped. */
+.prog{height:2px!important;background:var(--gold,#E2A811)!important;opacity:1!important;margin:0!important}
+[dir=rtl] .prog{transform-origin:right!important}
+.sn-n{display:inline-flex;align-items:center;font:600 11px/1 Unbounded,sans-serif;letter-spacing:0;text-transform:none;padding:4px 9px;border-radius:99px;border:1px solid currentColor;direction:ltr}
+@media (max-width:900px){
+  #cv{opacity:.4}
+  .cur{display:none!important}
+}

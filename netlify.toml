@@ -1,0 +1,105 @@
+# Netlify settings. The pages are already built and committed, so there is no build step.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Working files are not part of the website
+[[redirects]]
+  from = "/_src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/start"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/portfolio"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/kit"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/library"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/research"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/ar/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/n/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/a/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/r/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/ra/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/t/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/ta/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/notes/*"
+  to = "/"
+  status = 302
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/"
+  status = 302
+
