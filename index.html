@@ -1120,6 +1120,14 @@ footer.foot.ft{scroll-snap-align:end}
 html.sm-on .top{background:var(--ink)!important}html.sm-on .top .prog{opacity:0!important}
 @media(max-width:860px){#start h2{margin-top:18px!important}}
 .gd{color:var(--gold,#E2A811);font-weight:inherit}
+/* the host adds a small badge at the bottom right; on phones the page leaves that strip free so it never sits on a button */
+@media(max-width:760px){
+ .hbt{bottom:calc(max(64px,env(safe-area-inset-bottom) + 50px) + 1svh)}
+ .fbar{bottom:max(68px,env(safe-area-inset-bottom) + 54px)}.fx-tap{bottom:128px}
+ .cst .sin,.pf .sin{padding-bottom:66px!important}.sm-p{padding-bottom:76px!important}
+ .stm{margin-top:-9svh}
+}
+@media(max-width:760px) and (max-height:640px){.pf .sin{grid-template-rows:auto auto minmax(250px,1fr) auto}.cg{min-height:250px}}
 </style>
 </body>
 </html>
