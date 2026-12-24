@@ -166,5 +166,5 @@ export function gallery(el, { items, bend = 3, borderRadius = 0.05, scrollSpeed 
   new ResizeObserver(() => { const i = Math.round(scroll.target / w()); measure(); medias.forEach(m => { m.extra = 0; m.onResize({ screen, viewport }); }); scroll.target = scroll.current = scroll.last = i * w(); draw(); }).observe(el);
   new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v === on) return; on = v; if (on) { if (still) draw(); else loop(); } else cancelAnimationFrame(raf); }, { rootMargin: '80px' }).observe(el);
   tell(); draw();
-  return { go };
+  return { go, busy: () => down };
 }

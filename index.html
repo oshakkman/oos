@@ -429,7 +429,7 @@ a.wt:hover .go2::after{transform:translate(2px,-2px)}
   <h2 id="pfT" class="rv" data-w>Built by OOS, running today.</h2>
   <div class="cg rv" id="cg" role="group" tabindex="0" aria-roledescription="carousel" aria-label="Portfolio. Use the left and right arrow keys."></div>
   <div class="cgb rv"><button class="wnav dim" type="button" id="aPrev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="cgm"><a id="cgo" href="#"><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="cgx" id="cgx"></p></div><button class="wnav" type="button" id="aNext" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-  <ul class="cgl" id="cgl"><li><a href="https://oshakkman.github.io/rafiq/guide/index" target="_blank" rel="noopener" data-img="assets/work/rafiq.jpg?v=17" data-n="RAFIQ" data-en="Plan the month." data-ar="عشان المعاش يوصل لآخر الشهر." data-go="See the guide">RAFIQ: Plan the month. <span lang="ar">عشان المعاش يوصل لآخر الشهر.</span></a> <a class="x" href="https://oshakkman.github.io/rafiq/next/" target="_blank" rel="noopener" tabindex="-1">Open the app</a> <a class="x" href="https://oshakkman.github.io/rafiq/guide/ar.html" target="_blank" rel="noopener" tabindex="-1" lang="ar" dir="rtl">الدليل بالعربي</a></li><li><a href="space/" tabindex="-1" data-img="assets/work/space.jpg?v=17" data-n="SPACE" data-en="Stars for regulars." data-ar="نعيماً، وعليها نجمة." data-go="Take the tour">SPACE: Stars for regulars. <span lang="ar">نعيماً، وعليها نجمة.</span></a></li><li><a href="https://trasana.netlify.app" target=_blank rel=noopener tabindex="-1" data-img="assets/work/trasana.jpg?v=17" data-n="tra.sana" data-en="Breath, practice and writing." data-ar="خذوا نفَس." data-go="Visit the site">tra.sana: Breath, practice and writing. <span lang="ar">خذوا نفَس.</span></a></li></ul><span class="vh" id="act" aria-live="polite"></span>
+  <ul class="cgl" id="cgl"><li><a href="https://oshakkman.github.io/rafiq/guide/index" target="_blank" rel="noopener" data-img="assets/work/rafiq.jpg?v=17" data-n="RAFIQ" data-en="Your money coach." data-ar="عشان المعاش يوصل لآخر الشهر." data-go="See the guide">RAFIQ: Your money coach. <span lang="ar">عشان المعاش يوصل لآخر الشهر.</span></a> <a class="x" href="https://oshakkman.github.io/rafiq/next/" target="_blank" rel="noopener" tabindex="-1">Open the app</a> <a class="x" href="https://oshakkman.github.io/rafiq/guide/ar.html" target="_blank" rel="noopener" tabindex="-1" lang="ar" dir="rtl">الدليل بالعربي</a></li><li><a href="https://osamashakman.net" target="_blank" rel="noopener" tabindex="-1" data-img="assets/work/osama.jpg?v=19" data-n="Osama Shakman" data-en="Digital library &amp; tools." data-ar="اقرأوا على مهلكم." data-go="Visit the site">Osama Shakman: Digital library &amp; tools. <span lang="ar">اقرأوا على مهلكم.</span></a></li><li><a href="space/" tabindex="-1" data-img="assets/work/space.jpg?v=17" data-n="SPACE" data-en="A loyalty system." data-ar="نعيماً، وعليها نجمة." data-go="Take the tour">SPACE: A loyalty system. <span lang="ar">نعيماً، وعليها نجمة.</span></a></li><li><a href="https://trasana.netlify.app" target=_blank rel=noopener tabindex="-1" data-img="assets/work/trasana.jpg?v=17" data-n="tra.sana" data-en="Digital yoga studio." data-ar="خذوا نفَس." data-go="Visit the site">tra.sana: Digital yoga studio. <span lang="ar">خذوا نفَس.</span></a></li></ul><span class="vh" id="act" aria-live="polite"></span>
 </div></section>
 
 <style>
@@ -644,7 +644,7 @@ html .sm-l,html .sm-p{width:min(640px,100vw)}
 @media(max-width:700px){.fq>p>[lang=ar]{display:block;margin:2px 0 0}}
 @media(max-width:900px){.cp{min-height:0}.tri{grid-template-columns:minmax(0,1fr);gap:22px}.who-ar{padding-top:0}}
 </style>
-<script src="assets/oos3d.js?v=17"></script><script src="assets/film/oos-clip.js?v=17"></script>
+<script src="assets/oos3d.js?v=18"></script><script src="assets/film/oos-clip.js?v=17"></script>
 <script>
 {
 const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)],root=D.documentElement;
@@ -752,10 +752,17 @@ function signals(c,dt,top,h,al,col){for(const[gi,g]of sig.entries()){
       const n=o[Math.random()*o.length|0];if(n){[g.a,g.b]=n;g.k=0}else{g.a=-1;continue}}}
     if(g.a<0)continue;const p=P[g.a],q=P[g.b],e=ez(clamp(g.k)),x=p.sx+(q.sx-p.sx)*e,y=p.sy+(q.sy-p.sy)*e,d=p.d+(q.d-p.d)*e;if(y<top-20||y>top+h+20)continue;
     const a=Math.min(1,(p.a+(q.a-p.a)*e)*1.3)*al;c.fillStyle=col;c.globalAlpha=a*.16;c.beginPath();c.arc(x,y-top,22/d,0,7);c.fill();c.globalAlpha=a;c.beginPath();c.arc(x,y-top,6.4/d,0,7);c.fill();c.globalAlpha=1}}
+/* the lines and points fade out behind words, so nothing ever runs through a sentence. One soft stamp is stretched over each block of words */
+const hush=mk('canvas');hush.width=hush.height=64;{const c=hush.getContext('2d'),m=c.createImageData(64,64);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const f=v=>smo(Math.min(v,63-v)/16);m.data[(y*64+x)*4+3]=255*f(x)*f(y)}c.putImageData(m,0,0)}
+const WORDS='.stm .nm,.stm .def,.stm .def-ar,.sec .kk,.sec h2,.cq,.lad,.ab>*,.mixl,.again,.start .bd>*,.foot,.cg,.cgb',words=$$(WORDS);let wordR=[],wordT=0;
+function quiet(t){if(t-wordT>90||RM){wordT=t;wordR=[];for(const e of words){let r=e.getBoundingClientRect();if(r.bottom<-40||r.top>CH+40||!r.width)continue;if(e.matches('.kk')||e.matches('h2')){const g=D.createRange();g.selectNodeContents(e);r=g.getBoundingClientRect()}if(e.id==='cg')r=new DOMRect(r.left,r.top+r.height*.6,r.width,r.height*.4);wordR.push({r,y:scrollY,s:!!e.closest('.cst')})}}
+  cx.globalCompositeOperation='destination-out';cx.globalAlpha=.86;for(const w of wordR){const r=w.r,y=r.top-(w.s?0:scrollY-w.y),px=26,b=20,X=r.left-px,Y=y-b,A=r.width+px*2,B=r.height+b*2,q=16;
+    for(const[sx,sw,dx,dw]of[[0,q,0,px],[q,32,px,A-2*px],[48,q,A-px,px]])for(const[sy,sh,dy,dh]of[[0,q,0,b],[q,32,b,B-2*b],[48,q,B-b,b]])if(dw>0&&dh>0)cx.drawImage(hush,sx,sy,sw,sh,X+dx,Y+dy,dw,dh)}
+  cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
 function draw(t){
   const[a,b,k]=fpos(),al=(alphaF[a]+(alphaF[b]-alphaF[a])*k)*(HP+=(HS-HP)*.03,RM?1:HP),dt=RM?0:Math.min(60,t-lastT);lastT=t;
   now3=now3.map((v,i)=>RM?to3[i]:v+(to3[i]-v)*.09);const rgb=now3.map(Math.round).join();
-  project(t);cx.clearRect(0,0,W,CH);paint(cx,rgb,Math.min(1,al*(1+push*.45)),0,CH);if(!RM)signals(cx,dt,0,CH,al,dotC);
+  project(t);cx.clearRect(0,0,W,CH);paint(cx,rgb,Math.min(1,al*(1+push*.45)),0,CH);if(!RM)signals(cx,dt,0,CH,al,dotC);if(root.classList.contains('go')&&!smOpen)quiet(t);
 }
 
 /* ---------- scroll-linked scenes ---------- */
@@ -784,10 +791,12 @@ let HS=0;const shut={ready:RM};
 const still=e=>{if(!smOpen&&e.cancelable&&e.target.id!=='fsk')e.preventDefault()};shut.hold=o=>(o?addEventListener:removeEventListener)('touchmove',still,{passive:false});
 {let seen=false;try{seen=sessionStorage.getItem('oos.clip')==='1'}catch(e){}
  const direct=scrollY>40||(location.hash&&location.hash!=='#hero');
- if(RM||direct){root.classList.add('go');hstg.classList.add('s1','s2');HS=1;shut.ready=true}
+ const read=D.readyState==='loading'?new Promise(r=>D.addEventListener('DOMContentLoaded',r,{once:true})):Promise.resolve();
+ if(RM||direct){hstg.classList.add('s1','s2');HS=1;shut.ready=true;read.then(()=>root.classList.add('go'))}
  else{root.classList.add('lock');if('scrollRestoration'in history)history.scrollRestoration='manual';scrollTo(0,0);
-  /* wait for the fonts (a second at most), then run: logo, hand-over, definition */
-  Promise.race([Promise.all([D.fonts.load('700 90px Unbounded','OS'),D.fonts.load('500 30px Alexandria','ترتيب')]),new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(()=>requestAnimationFrame(()=>{root.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>{HS=1;hstg.classList.add('s1')}));
+  /* wait for the whole page to be read, all its styles included, then for the fonts (a second at most). Without the first wait a phone
+     shows the unstyled words for a moment and the logo runs over them. Then: logo, hand-over, definition */
+  read.then(()=>Promise.race([Promise.all([D.fonts.load('700 90px Unbounded','OS'),D.fonts.load('500 30px Alexandria','ترتيب')]),new Promise(r=>setTimeout(r,1200))])).catch(()=>{}).then(()=>requestAnimationFrame(()=>{root.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>{HS=1;hstg.classList.add('s1')}));
    setTimeout(()=>hstg.classList.add('s2'),1650);setTimeout(()=>{shut.ready=true;if(seen&&root.classList.contains('lock')){root.classList.remove('lock');shut.hold(false)}},3900)}));
   /* while the page is held, one swipe, wheel turn or key after the definition opens the story */
   let ty=0;const go=()=>{if(root.classList.contains('lock')&&shut.ready&&!smOpen&&!root.classList.contains('clip-on'))shut.open(true)};
@@ -844,7 +853,7 @@ $$('[data-w]').forEach(h=>{let n=0;const walk=e=>[...e.childNodes].forEach(c=>{i
  const mark=i=>{if(i===cur)return;cur=i;bs.forEach((b,j)=>b.setAttribute('aria-current',j===i))};
  bs.forEach((b,i)=>b.onclick=()=>{if(RM){mark(i);if(G)G.draw(0,i);meter.style.transform=`scaleX(${(i+1)/3})`}else scrollTo({top:sec.offsetTop+i*(sec.offsetHeight/3),behavior:'smooth'})});
  function size(){if(!G)return;const s=cst.getBoundingClientRect(),q=$('.cq').getBoundingClientRect(),l=lad.getBoundingClientRect(),h=cst.querySelector('h2').getBoundingClientRect(),wide=innerWidth>860;let x,y,r;
-   if(wide){x=s.width*.725;y=s.height*.55;r=Math.min(s.width*.17,s.height*.27)}else{const a=Math.max(q.bottom,h.bottom)-s.top,b=s.height-l.height-(cst.querySelector('.sin').getBoundingClientRect().bottom-l.bottom),g=b-a;x=s.width/2;y=(a+b)/2;r=Math.min(g*.42,s.width*.33)}
+   if(wide){x=s.width*.725;y=s.height*.55;r=Math.min(s.width*.17,s.height*.27)}else{const a=Math.max(q.bottom,h.bottom)-s.top,b=s.height-l.height-(cst.querySelector('.sin').getBoundingClientRect().bottom-l.bottom),g=b-a;x=s.width/2;y=(a+b)/2;r=Math.min(g*.4,s.width*.33)}
    r=Math.max(60,r);G.size(x,y,r);Object.assign(hit.style,{left:x-r*1.35+'px',top:y-r*1.1+'px',width:r*2.7+'px',height:r*2.2+'px'});G.draw(performance.now(),p)}
  hit.addEventListener('pointerdown',e=>{dx=e.clientX});addEventListener('pointermove',e=>{if(dx==null||!G)return;G.push(e.clientX-dx);dx=e.clientX});['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{dx=null}));
  function frame(t){if(!on)return;const dt=Math.min(50,t-last||16);last=t;const g=goal();p+=(g-p)*(1-Math.pow(.0012,dt/1000));if(Math.abs(g-p)<.002)p=g;mark(Math.round(p));meter.style.transform=`scaleX(${((p+1)/3).toFixed(4)})`;if(G){G.spin(dt);G.draw(t,p)}requestAnimationFrame(frame)}
@@ -852,10 +861,14 @@ $$('[data-w]').forEach(h=>{let n=0;const walk=e=>[...e.childNodes].forEach(c=>{i
  mark(0);meter.style.transform='scaleX(.3333)';size();if(RM&&G)G.draw(0,0);addEventListener('resize',size);D.fonts?.ready.then(size);addEventListener('load',size)}
 
 /* ---------- portfolio: the circular gallery ---------- */
-{const el=$('#cg'),as=$$('#cgl a:not(.x)'),go=$('#cgo'),prev=$('#aPrev'),live=$('#act');
+{const el=$('#cg'),as=$$('#cgl a:not(.x)'),go=$('#cgo'),prev=$('#aPrev'),live=$('#act');let auto=false;
  const start=()=>{try{const g=OOS3D.gallery(el,{bend:innerWidth<760?1.1:3,borderRadius:.05,scrollSpeed:2,scrollEase:RM?1:.05,fill:.66,still:RM,
    items:as.map(a=>({image:a.dataset.img,lines:[{text:a.dataset.n,font:'700 45px Unbounded',color:'#F4F2ED',lead:78,track:-1.5},{text:a.dataset.en,font:'400 32px "Readex Pro"',color:'rgba(244,242,237,.86)',lead:48},{text:a.dataset.ar,font:'500 32px Alexandria',color:'#F4F2ED',lead:54,rtl:true}]})),
-   onFront(i){const a=as[i];$('#cgx').replaceChildren(...[...a.parentNode.querySelectorAll('.x')].map(x=>{const c=x.cloneNode(true);c.removeAttribute('tabindex');return c}));go.style.visibility=a.dataset.go?'':'hidden';go.href=a.href;go.target=a.target;go.rel=a.rel;go.firstChild.textContent=a.dataset.go;go.setAttribute('aria-label',a.dataset.n+': '+a.dataset.go);if(live.dataset.on)live.textContent=a.dataset.n+', '+(i+1)+' of '+as.length;live.dataset.on=1;window.pfNow=i}});
+   onFront(i){const a=as[i];$('#cgx').replaceChildren(...[...a.parentNode.querySelectorAll('.x')].map(x=>{const c=x.cloneNode(true);c.removeAttribute('tabindex');return c}));go.style.visibility=a.dataset.go?'':'hidden';go.href=a.href;go.target=a.target;go.rel=a.rel;go.firstChild.textContent=a.dataset.go;go.setAttribute('aria-label',a.dataset.n+': '+a.dataset.go);if(live.dataset.on&&!auto)live.textContent=a.dataset.n+', '+(i+1)+' of '+as.length;live.dataset.on=1;window.pfNow=i}});
+  /* the cards move on by themselves every 7 seconds while they are in view. A touch, a hover or the keyboard holds them, and the 7 seconds start again after it */
+  const EVERY=7000;let seen=false,over=false,tm=0;const wait=()=>{clearTimeout(tm);if(!RM)tm=setTimeout(()=>{if(seen&&!over&&!D.hidden&&!smOpen&&!g.busy()&&!root.classList.contains('clip-on')){auto=true;prev.classList.remove('dim');g.go(1);auto=false}wait()},EVERY)};
+  const pfB=$('#portfolio .cgb');new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;wait()},{threshold:.5}).observe(el);
+  for(const b of[el,pfB]){b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});b.addEventListener('pointerleave',()=>{over=false;wait()});b.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))over=true});b.addEventListener('focusout',()=>{over=false;wait()});['pointerdown','pointerup','wheel','keydown'].forEach(n=>b.addEventListener(n,wait,{passive:true}))}
   const turn=d=>{prev.classList.remove('dim');g.go(d)};prev.onclick=()=>turn(-1);$('#aNext').onclick=()=>turn(1);
   el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();turn(1)}if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}if(e.key==='Enter'&&as[window.pfNow||0].dataset.go)go.click()});
   el.addEventListener('pointerup',()=>prev.classList.remove('dim'));el.addEventListener('open',()=>as[window.pfNow||0].dataset.go&&go.click())}catch(e){console.warn(e);$('#portfolio').classList.add('nogl')}};
@@ -1060,6 +1073,8 @@ html.clip-on main,html.clip-on footer.ft,html.clip-on .top{opacity:0;visibility:
 .fx-tap{position:absolute;z-index:4;left:50%;bottom:84px;translate:-50% 0;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--gold);color:var(--ink);font:600 16px "Readex Pro",sans-serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s;white-space:nowrap}
 .film.ask .fx-tap{opacity:1;visibility:visible}
 .film.done .fbar{opacity:0;visibility:hidden}
+/* the controls have a strip of their own, so they never sit on the picture */
+.fbar::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:-10px;bottom:-120px;background:var(--ink);border-top:1px solid rgba(244,242,237,.2)}
 .fcta{top:70%}
 /* ---------- who we are ---------- */
 #about h2 .ln{display:block}#about h2 .g{color:var(--gold)}
@@ -1079,8 +1094,8 @@ html.clip-on main,html.clip-on footer.ft,html.clip-on .top{opacity:0;visibility:
 .lad button{display:grid;grid-template-columns:46px minmax(0,1fr);width:100%;padding:clamp(10px,1.7svh,18px) 0;border:0;border-top:1px solid rgba(244,242,237,.2);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;opacity:.42;transition:opacity .5s,padding-left .7s cubic-bezier(.16,1,.3,1)}
 .lad button>i{font:600 15px/1.9 Unbounded,sans-serif;color:var(--gold)}
 .lad b{font:700 clamp(21px,2.5vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.035em}
-.lad .sp{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1),opacity .5s;opacity:0}.lad .sp>span{overflow:hidden;font-weight:500;font-size:clamp(16px,1.35vw,20px);line-height:1.7;justify-self:start;color:rgba(244,242,237,.86)}
-.lad [aria-current=true]{opacity:1;padding-left:14px}.lad [aria-current=true] .sp{grid-template-rows:1fr;opacity:1}
+.lad .sp{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1),opacity .15s;opacity:0}.lad .sp>span{overflow:hidden;min-height:0;font-weight:500;font-size:clamp(16px,1.35vw,20px);line-height:1.7;justify-self:start;color:rgba(244,242,237,.86)}
+.lad [aria-current=true]{opacity:1;padding-left:14px}.lad [aria-current=true] .sp{grid-template-rows:1fr;opacity:1;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1),opacity .4s .3s}
 .meter{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:0 0;transform:scaleX(0)}
 .wd-o{position:absolute!important;z-index:1;touch-action:pan-y;cursor:grab;aspect-ratio:auto;max-width:none;margin:0}.wd-o:active{cursor:grabbing}
 /* ---------- portfolio ---------- */
